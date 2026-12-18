@@ -1,7 +1,8 @@
 :root {
 
     --text-heading: var(--color-text-primary);
-    --text-heading-card: var(--color-text-primary);
+    --text-heading-card: var(--color-text-secondary);
+    --text-heading-modal: var(--color-text-secondary);
     --text-card-section: var(--color-text-primary);
     --text-label-form: var(--form-text);
     --text-body: var(--color-text-primary);
