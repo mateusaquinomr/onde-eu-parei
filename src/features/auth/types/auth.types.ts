@@ -1,3 +1,5 @@
+import type { StudyMode } from '@/features/user/types/user.types';
+
 export interface LoginRequest {
     email: string;
     password: string;
@@ -9,6 +11,7 @@ export interface RegisterRequest {
     username: string;
     email: string;
     password: string;
+    studyMode?: StudyMode;
 }
 
 export interface RegisterStep1Data {
@@ -39,6 +42,7 @@ export interface AuthResponse {
     name: string;
     username: string;
     email: string;
+    studyMode?: StudyMode;
     token: string;
 }
 
