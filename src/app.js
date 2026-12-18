@@ -10,6 +10,8 @@ const topicRoutes = require('./routes/topicRoutes');
 const cycleRoutes = require('./routes/cycleRoutes');
 const editalRoutes = require('./routes/editalRoutes');
 const taskRoutes = require('./routes/taskRoutes');
+const plannerRoutes = require('./routes/plannerRoutes');
+const performanceRoutes = require('./routes/performanceRoutes');
 
 const app = express();
 
@@ -39,5 +41,7 @@ app.use('/api/topics', topicRoutes);
 app.use('/api/cycles', cycleRoutes);
 app.use('/api/editais', editalRoutes);
 app.use('/api/tasks', taskRoutes);
+app.use('/api/planner', plannerRoutes);
+app.use('/api/performance', performanceRoutes);
 
 module.exports = app;

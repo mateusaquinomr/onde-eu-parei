@@ -1,4 +1,31 @@
 const Topic = require('../models/Topic');
+const { recordDayActivity } = require('./performanceController');
+
+const snapshotContents = (topic) => {
+    const snapshot = new Map();
+    topic.contents.forEach(content => {
+        snapshot.set(String(content._id), {
+            completed: Boolean(content.completed),
+            reviews: content.studyData?.reviewHistory?.length || 0,
+        });
+    });
+    return snapshot;
+};
+
+const diffContents = (before, topic) => {
+    let contentsCompleted = 0;
+    let reviewsDone = 0;
+
+    topic.contents.forEach(content => {
+        const previous = before.get(String(content._id)) || { completed: false, reviews: 0 };
+        const reviews = content.studyData?.reviewHistory?.length || 0;
+
+        if (content.completed && !previous.completed) contentsCompleted += 1;
+        if (reviews > previous.reviews) reviewsDone += reviews - previous.reviews;
+    });
+
+    return { contentsCompleted, reviewsDone };
+};
 
 const getTopics = async (req, res) => {
     try {
@@ -72,6 +99,8 @@ const updateTopic = async (req, res) => {
             return res.status(404).json({ message: 'Tópico não encontrado' });
         }
 
+        const before = snapshotContents(topic);
+
         const allowedUpdates = ['name', 'notebookColor', 'difficulty', 'tags', 'contents', 'totalMinutes', 'lastAccessed', 'editalId'];
         allowedUpdates.forEach(field => {
             if (req.body[field] !== undefined) {
@@ -81,6 +110,8 @@ const updateTopic = async (req, res) => {
 
         topic.updatedAt = new Date();
         await topic.save();
+
+        await recordDayActivity(req.user.id, req.body.studyDate, diffContents(before, topic));
 
         res.json(topic);
     } catch (error) {
@@ -121,7 +152,7 @@ const touchTopic = async (req, res) => {
 
 const addStudyMinutes = async (req, res) => {
     try {
-        const { minutes } = req.body;
+        const { minutes, studyDate } = req.body;
         const topic = await Topic.findOne({ _id: req.params.id, userId: req.user.id });
 
         if (!topic) {
@@ -132,6 +163,8 @@ const addStudyMinutes = async (req, res) => {
         topic.lastAccessed = new Date();
         topic.updatedAt = new Date();
         await topic.save();
+
+        await recordDayActivity(req.user.id, studyDate, { minutes });
 
         res.json(topic);
     } catch (error) {
@@ -228,10 +261,16 @@ const markContentAsCompleted = async (req, res) => {
             return res.status(404).json({ message: 'Conteúdo não encontrado' });
         }
 
+        const wasCompleted = Boolean(content.completed);
+
         content.completed = true;
         content.studyData.completedAt = new Date();
         topic.updatedAt = new Date();
         await topic.save();
+
+        if (!wasCompleted) {
+            await recordDayActivity(req.user.id, req.body?.studyDate, { contentsCompleted: 1 });
+        }
 
         res.json(topic);
     } catch (error) {
