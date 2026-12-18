@@ -1,18 +1,27 @@
 const User = require('../models/User');
 
+const STUDY_MODES = ['cycle', 'planner'];
+
+const serializeUser = (user) => ({
+    id: user._id,
+    name: user.name,
+    username: user.username,
+    email: user.email,
+    studyMode: user.studyMode || 'cycle',
+    onboarding: {
+        completedAt: user.onboarding?.completedAt ?? null,
+        dismissedAt: user.onboarding?.dismissedAt ?? null,
+    },
+    createdAt: user.createdAt,
+});
+
 const getProfile = async (req, res) => {
     try {
         const user = await User.findById(req.user.id).select('-password');
         if (!user) {
             return res.status(404).json({ message: 'Usuário não encontrado' });
         }
-        res.json({
-            id: user._id,
-            name: user.name,
-            username: user.username,
-            email: user.email,
-            createdAt: user.createdAt,
-        });
+        res.json(serializeUser(user));
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: error.message });
@@ -31,6 +40,13 @@ const updateProfile = async (req, res) => {
         if (req.body.username !== undefined) user.username = req.body.username;
         if (req.body.email !== undefined) user.email = req.body.email;
 
+        if (req.body.studyMode !== undefined) {
+            if (!STUDY_MODES.includes(req.body.studyMode)) {
+                return res.status(400).json({ message: 'Modo de estudo inválido' });
+            }
+            user.studyMode = req.body.studyMode;
+        }
+
         if (req.body.email && req.body.email !== user.email) {
             const emailExists = await User.findOne({ email: req.body.email, _id: { $ne: user._id } });
             if (emailExists) {
@@ -45,28 +61,30 @@ const updateProfile = async (req, res) => {
             }
         }
 
-        await User.updateOne(
-            { _id: user._id },
-            {
-                $set: {
-                    name: user.name,
-                    username: user.username,
-                    email: user.email,
-                }
+        const changes = {
+            name: user.name,
+            username: user.username,
+            email: user.email,
+            studyMode: user.studyMode || 'cycle',
+        };
+
+        const onboarding = req.body.onboarding;
+        if (onboarding && typeof onboarding === 'object') {
+            if (onboarding.completed !== undefined) {
+                changes['onboarding.completedAt'] = onboarding.completed ? new Date() : null;
             }
-        );
+            if (onboarding.dismissed !== undefined) {
+                changes['onboarding.dismissedAt'] = onboarding.dismissed ? new Date() : null;
+            }
+        }
+
+        await User.updateOne({ _id: user._id }, { $set: changes });
 
         const updatedUser = await User.findById(user._id).select('-password');
 
         console.log('✅ Perfil atualizado com sucesso!');
 
-        res.json({
-            id: updatedUser._id,
-            name: updatedUser.name,
-            username: updatedUser.username,
-            email: updatedUser.email,
-            createdAt: updatedUser.createdAt,
-        });
+        res.json(serializeUser(updatedUser));
     } catch (error) {
         console.error('❌ Erro no updateProfile:', error);
         res.status(500).json({ message: error.message });

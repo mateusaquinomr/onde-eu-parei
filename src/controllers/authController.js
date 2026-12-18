@@ -1,6 +1,8 @@
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
 
+const STUDY_MODES = ['cycle', 'planner'];
+
 const generateToken = (id) => {
     return jwt.sign({ id }, process.env.JWT_SECRET || 'secretkey', {
         expiresIn: '30d',
@@ -9,7 +11,7 @@ const generateToken = (id) => {
 
 const register = async (req, res) => {
     try {
-        const { name, username, email, password } = req.body;
+        const { name, username, email, password, studyMode } = req.body;
 
         const userExists = await User.findOne({ $or: [{ email }, { username }] });
 
@@ -22,7 +24,13 @@ const register = async (req, res) => {
             }
         }
 
-        const user = new User({ name, username, email, password });
+        const user = new User({
+            name,
+            username,
+            email,
+            password,
+            studyMode: STUDY_MODES.includes(studyMode) ? studyMode : 'cycle',
+        });
         await user.save();
 
         res.status(201).json({
@@ -30,6 +38,7 @@ const register = async (req, res) => {
             name: user.name,
             username: user.username,
             email: user.email,
+            studyMode: user.studyMode || 'cycle',
             token: generateToken(user._id),
         });
 
@@ -53,6 +62,7 @@ const login = async (req, res) => {
                 name: user.name,
                 username: user.username,
                 email: user.email,
+                studyMode: user.studyMode || 'cycle',
                 token: generateToken(user._id),
             });
         } else {
@@ -74,6 +84,7 @@ const getProfile = async (req, res) => {
                 name: user.name,
                 username: user.username,
                 email: user.email,
+                studyMode: user.studyMode || 'cycle',
                 createdAt: user.createdAt,
             });
         } else {
