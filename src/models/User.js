@@ -8,6 +8,11 @@ const userSchema = new mongoose.Schema({
     username: { type: String, required: true, unique: true },
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
+    studyMode: { type: String, enum: ['cycle', 'planner'], default: 'cycle' },
+    onboarding: {
+        completedAt: { type: Date, default: null },
+        dismissedAt: { type: Date, default: null },
+    },
     createdAt: { type: Date, default: Date.now },
 });
 

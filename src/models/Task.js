@@ -11,4 +11,6 @@ const taskSchema = new mongoose.Schema({
     createdAt: { type: Date, default: Date.now }
 });
 
+taskSchema.index({ userId: 1, completed: 1, completedAt: -1 });
+
 module.exports = mongoose.model('Task', taskSchema);

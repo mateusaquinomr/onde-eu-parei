@@ -1,8 +1,47 @@
 const Task = require('../models/Task');
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 const getAllTasks = async (req, res) => {
     try {
-        const tasks = await Task.find({ userId: req.user.id }).sort({ createdAt: -1 });
+        const { recentDays, completed, before, limit } = req.query;
+        const filter = { userId: req.user.id };
+        let sort = { createdAt: -1 };
+
+        if (recentDays !== undefined) {
+            const days = Math.max(1, parseInt(recentDays, 10) || 7);
+            const since = new Date(Date.now() - days * DAY_MS);
+            filter.$or = [
+                { completed: false },
+                { completed: { $exists: false } },
+                { completedAt: { $gte: since } },
+            ];
+        } else if (completed === 'true') {
+            filter.completed = true;
+            sort = { completedAt: -1 };
+
+            if (before) {
+                const beforeDate = new Date(before);
+                if (isNaN(beforeDate.getTime())) {
+                    return res.status(400).json({ message: 'Data inválida' });
+                }
+                filter.$or = [
+                    { completedAt: { $lt: beforeDate } },
+                    { completedAt: null },
+                ];
+            }
+        } else if (completed === 'false') {
+            filter.completed = false;
+        }
+
+        let query = Task.find(filter).sort(sort);
+
+        if (limit !== undefined) {
+            const max = Math.min(Math.max(parseInt(limit, 10) || 20, 1), 100);
+            query = query.limit(max);
+        }
+
+        const tasks = await query;
         res.json(tasks);
     } catch (error) {
         console.error(error);
