@@ -6,7 +6,7 @@ import { DashboardPage } from '@/features/dashboard/pages/DashboardPage';
 import { TopicsPage } from '@/features/topics/pages/TopicsPage';
 import { TopicDetailPage } from '@/features/topics/pages/TopicDetailPage';
 import { EditaisPage } from '@/features/editais/pages/EditaisPage';  // ← NOVO
-import { CyclePage } from '@/features/cycle/pages/CyclePage/CyclePage';
+import { PlanningPage } from '@/features/planner/pages/PlanningPage/PlanningPage';
 import { PerformancePage } from '@/features/performance/pages/PerformancePage/PerformancePage';
 import { ProfilePage } from '@/features/user/pages/ProfilePage/ProfilePage';
 import { SettingsPage } from '@/features/user/pages/SettingsPage/SettingsPage';
@@ -38,12 +38,11 @@ function AppRoutesContent() {
             <Route element={<PrivateLayout />}>
                 <Route path="/dashboard" element={<DashboardPage />} />
 
-                {/* Rotas de Editais e Tópicos */}
-                <Route path="/editais" element={<EditaisPage />} />           {/* ← NOVO */}
-                <Route path="/topics" element={<TopicsPage />} />              {/* Parado, mas mantido */}
-                <Route path="/topics/:id" element={<TopicDetailPage />} />    {/* Mantido */}
+                <Route path="/editais" element={<EditaisPage />} />
+                <Route path="/topics" element={<TopicsPage />} />
+                <Route path="/topics/:id" element={<TopicDetailPage />} />
 
-                <Route path="/cycle" element={<CyclePage />} />
+                <Route path="/cycle" element={<PlanningPage />} />
                 <Route path="/performance" element={<PerformancePage />} />
                 <Route path="/profile" element={<ProfilePage />} />
                 <Route path="/settings" element={<SettingsPage />} />
