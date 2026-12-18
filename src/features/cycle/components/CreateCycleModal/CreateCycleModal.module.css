@@ -10,7 +10,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--surface-muted);
+    background-color: var(--surface-panel);
     border-radius: 50px;
     padding: 4px;
 }
@@ -53,7 +53,7 @@
 }
 
 .stepOption:hover {
-    background-color: var(--surface-hover);
+    background-color: var(--surface-button-secondary);
 }
 
 .stepOption.active {
@@ -127,12 +127,23 @@
         gap: 12px;
     }
 
+    .container {
+        gap: 20px;
+    }
+
     .actions {
-        flex-direction: column;
+        flex-direction: column-reverse;
+        gap: 8px;
+        margin-top: 8px;
+        padding-top: 12px;
     }
 
     .actions button {
         width: 100%;
+    }
+
+    .stepOption {
+        min-height: 44px;
     }
 
     .stepLabel {
@@ -140,12 +151,12 @@
     }
 
     .stepOption {
-        padding: 10px;
+        padding: 5px;
     }
 
     .stepNumber {
-        width: 32px;
-        height: 32px;
+        width: 28px;
+        height: 28px;
         font-size: 16px;
     }
 }

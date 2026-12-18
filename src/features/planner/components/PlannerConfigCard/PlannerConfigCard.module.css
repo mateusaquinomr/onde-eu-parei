@@ -1,0 +1,106 @@
+.card {
+    background: var(--surface-card);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--surface-shadow-1);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title {
+    margin: 0;
+}
+
+.configureButton {
+    flex-shrink: 0;
+}
+
+.dates {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--surface-border-muted);
+}
+
+.dateItem {
+    color: var(--text-body-secondary);
+    font-size: 11px;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hoursRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 0;
+}
+
+.hourItem {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2px;
+}
+
+.hourValue {
+    font-weight: 600;
+    color: var(--color-primary);
+    font-size: 16px;
+}
+
+.hourDivider {
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.topicsList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.topicItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--surface-border-muted);
+}
+
+.topicDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.topicName {
+    flex: 1;
+    min-width: 0;
+    color: var(--text-body-secondary);
+    font-weight: 600;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.topicTime {
+    color: var(--text-muted);
+    font-size: 12px;
+}

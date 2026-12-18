@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState, useCallback } from 'react';
+import { useRef, useEffect, useCallback } from 'react';
 import { Text } from '@/shared/components/ui/Text/Text';
 import type { CycleBlock } from '../../types/cycle.types';
 import styles from './TimelineInfinite.module.css';
@@ -15,10 +15,11 @@ export function TimelineInfinite({
     onBlockSelect
 }: TimelineInfiniteProps) {
     const containerRef = useRef<HTMLDivElement>(null);
-    const [duplicatedBlocks, setDuplicatedBlocks] = useState<CycleBlock[]>([]);
-    const [isScrolling, setIsScrolling] = useState(false);
-    const scrollTimeoutRef = useRef<number | null>(null);
-    const isInitializedRef = useRef(false);
+    const itemRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+    const hasCenteredRef = useRef(false);
+
+    const isProgrammaticScrollRef = useRef(false);
+    const programmaticTimeoutRef = useRef<number | null>(null);
 
     const isUserInteractingRef = useRef(false);
     const interactionTimeoutRef = useRef<number | null>(null);
@@ -31,179 +32,76 @@ export function TimelineInfinite({
         }, 600);
     }, []);
 
-    useEffect(() => {
-        const multiplied: CycleBlock[] = [];
-        for (let i = 0; i < 5; i++) {
-            multiplied.push(...blocks);
-        }
-        setDuplicatedBlocks(multiplied);
-    }, [blocks]);
-
-    const findBestActiveIndex = useCallback((): number => {
-        if (!activeBlockId) return -1;
-
-        const middleIndex = Math.floor(duplicatedBlocks.length / 2);
-        let bestIndex = -1;
-        let minDistance = Infinity;
-
-        for (let i = 0; i < duplicatedBlocks.length; i++) {
-            if (duplicatedBlocks[i]?.id === activeBlockId) {
-                const distance = Math.abs(i - middleIndex);
-                if (distance < minDistance) {
-                    minDistance = distance;
-                    bestIndex = i;
-                }
-            }
-        }
-
-        return bestIndex;
-    }, [duplicatedBlocks, activeBlockId]);
-
-    const centerItem = useCallback((item: HTMLElement, container: HTMLElement) => {
-        const containerHeight = container.clientHeight;
-        const itemOffsetTop = item.offsetTop;
-        const itemHeight = item.clientHeight;
-        const offsetAdjustment = -15;
-        const targetScrollTop = itemOffsetTop - (containerHeight / 2) + (itemHeight / 2) - offsetAdjustment;
-
-        container.scrollTo({
-            top: Math.max(0, targetScrollTop),
-            behavior: 'smooth'
-        });
-    }, []);
-
-    const scrollToActiveBlock = useCallback(() => {
-        if (!containerRef.current || duplicatedBlocks.length === 0) return;
-
-        const bestIndex = findBestActiveIndex();
-        if (bestIndex === -1) return;
-
+    const scrollToActiveBlock = useCallback((behavior: ScrollBehavior) => {
         const container = containerRef.current;
-        const items = container.querySelectorAll(`.${styles.timelineItem}`);
-        const activeItem = items[bestIndex] as HTMLElement;
+        const item = activeBlockId ? itemRefs.current.get(activeBlockId) : undefined;
+        if (!container || !item) return;
 
-        if (activeItem) {
-            setIsScrolling(true);
-            centerItem(activeItem, container);
+        const targetScrollTop = item.offsetTop - container.clientHeight / 2 + item.clientHeight / 2;
 
-            if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
-            scrollTimeoutRef.current = window.setTimeout(() => {
-                setIsScrolling(false);
-                scrollTimeoutRef.current = null;
-            }, 500);
-        }
-    }, [duplicatedBlocks, findBestActiveIndex, centerItem]);
+        isProgrammaticScrollRef.current = true;
+        container.scrollTo({ top: Math.max(0, targetScrollTop), behavior });
+
+        if (programmaticTimeoutRef.current) clearTimeout(programmaticTimeoutRef.current);
+        programmaticTimeoutRef.current = window.setTimeout(() => {
+            isProgrammaticScrollRef.current = false;
+            programmaticTimeoutRef.current = null;
+        }, 500);
+    }, [activeBlockId]);
 
     useEffect(() => {
-        if (isInitializedRef.current) {
-            scrollToActiveBlock();
-        }
-    }, [activeBlockId, scrollToActiveBlock]);
+        if (blocks.length === 0) return;
+
+        const behavior: ScrollBehavior = hasCenteredRef.current ? 'smooth' : 'auto';
+        hasCenteredRef.current = true;
+        scrollToActiveBlock(behavior);
+    }, [activeBlockId, blocks.length, scrollToActiveBlock]);
 
     useEffect(() => {
         const container = containerRef.current;
-        if (!container || duplicatedBlocks.length === 0) return;
+        if (!container) return;
 
-        const preventPageScroll = (e: WheelEvent) => {
-            const { scrollTop, scrollHeight, clientHeight } = container;
-            const atTop = scrollTop <= 10;
-            const atBottom = scrollTop + clientHeight >= scrollHeight - 10;
-
-            if ((atTop && e.deltaY < 0) || (atBottom && e.deltaY > 0)) {
-                e.preventDefault();
-            }
-            markUserInteraction();
-        };
-
-        container.addEventListener('wheel', preventPageScroll, { passive: false });
+        container.addEventListener('wheel', markUserInteraction, { passive: true });
         container.addEventListener('touchstart', markUserInteraction, { passive: true });
         container.addEventListener('touchmove', markUserInteraction, { passive: true });
         container.addEventListener('pointerdown', markUserInteraction);
 
-        const handleScroll = () => {
-            if (isScrolling) return;
-
-            const { scrollTop, scrollHeight, clientHeight } = container;
-            const threshold = 200;
-            const originalLength = blocks.length;
-            const itemHeight = 100;
-            const targetCenterPosition = (originalLength * 2) * itemHeight;
-
-            if (scrollTop + clientHeight >= scrollHeight - threshold) {
-                container.scrollTop = targetCenterPosition;
-            } else if (scrollTop <= threshold) {
-                container.scrollTop = targetCenterPosition;
-            }
-        };
-
-        container.addEventListener('scroll', handleScroll);
-
-        if (!isInitializedRef.current && duplicatedBlocks.length > 0 && blocks.length > 0) {
-            isInitializedRef.current = true;
-
-            setTimeout(() => {
-                if (activeBlockId) {
-                    scrollToActiveBlock();
-                } else {
-                    const firstOriginalIndex = Math.floor(duplicatedBlocks.length / 2) - Math.floor(blocks.length / 2);
-                    const items = container.querySelectorAll(`.${styles.timelineItem}`);
-                    const firstItem = items[firstOriginalIndex] as HTMLElement;
-                    if (firstItem) {
-                        setIsScrolling(true);
-                        centerItem(firstItem, container);
-                        setTimeout(() => {
-                            setIsScrolling(false);
-                        }, 500);
-                    }
-                }
-            }, 200);
-        }
-
         return () => {
-            container.removeEventListener('wheel', preventPageScroll);
+            container.removeEventListener('wheel', markUserInteraction);
             container.removeEventListener('touchstart', markUserInteraction);
             container.removeEventListener('touchmove', markUserInteraction);
             container.removeEventListener('pointerdown', markUserInteraction);
-            container.removeEventListener('scroll', handleScroll);
-            if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
         };
-    }, [duplicatedBlocks, blocks.length, isScrolling, scrollToActiveBlock, activeBlockId, centerItem, markUserInteraction]);
+    }, [markUserInteraction]);
 
     useEffect(() => {
         const container = containerRef.current;
-        if (!container || duplicatedBlocks.length === 0) return;
+        if (!container || blocks.length === 0) return;
 
         let detectTimeout: number | null = null;
 
         const detectCenterBlock = () => {
-            if (isScrolling) return;
-
+            if (isProgrammaticScrollRef.current) return;
             if (!isUserInteractingRef.current) return;
 
             const containerRect = container.getBoundingClientRect();
             const containerCenter = containerRect.top + containerRect.height / 2;
 
-            let closestIndex = -1;
+            let closestId: string | null = null;
             let closestDistance = Infinity;
 
-            const items = container.querySelectorAll(`.${styles.timelineItem}`);
-
-            items.forEach((item, idx) => {
+            itemRefs.current.forEach((item, id) => {
                 const rect = item.getBoundingClientRect();
-                const itemCenter = rect.top + rect.height / 2;
-                const distance = Math.abs(itemCenter - containerCenter);
+                const distance = Math.abs(rect.top + rect.height / 2 - containerCenter);
 
                 if (distance < closestDistance) {
                     closestDistance = distance;
-                    closestIndex = idx;
+                    closestId = id;
                 }
             });
 
-            if (closestIndex !== -1 && closestIndex < duplicatedBlocks.length) {
-                const blockAtCenter = duplicatedBlocks[closestIndex];
-                if (blockAtCenter && blockAtCenter.id !== activeBlockId && !isScrolling) {
-                    onBlockSelect?.(blockAtCenter.id);
-                }
+            if (closestId && closestId !== activeBlockId) {
+                onBlockSelect?.(closestId);
             }
         };
 
@@ -218,11 +116,12 @@ export function TimelineInfinite({
             container.removeEventListener('scroll', throttledDetect);
             if (detectTimeout) clearTimeout(detectTimeout);
         };
-    }, [duplicatedBlocks, activeBlockId, onBlockSelect, isScrolling]);
+    }, [blocks.length, activeBlockId, onBlockSelect]);
 
     useEffect(() => {
         return () => {
             if (interactionTimeoutRef.current) clearTimeout(interactionTimeoutRef.current);
+            if (programmaticTimeoutRef.current) clearTimeout(programmaticTimeoutRef.current);
         };
     }, []);
 
@@ -230,15 +129,21 @@ export function TimelineInfinite({
         <div className={styles.container}>
             <div className={styles.scrollContainer} ref={containerRef}>
                 <div className={styles.timeline}>
-                    {duplicatedBlocks.map((block, index) => {
+                    {blocks.map((block, index) => {
                         const isActive = block.id === activeBlockId;
                         const isCompleted = block.completed;
-                        const relativePos = (index % blocks.length) + 1;
                         const currentContent = block.currentContent || "Clique para começar";
 
                         return (
                             <div
-                                key={`${block.id}-${index}`}
+                                key={block.id}
+                                ref={(element) => {
+                                    if (element) {
+                                        itemRefs.current.set(block.id, element);
+                                    } else {
+                                        itemRefs.current.delete(block.id);
+                                    }
+                                }}
                                 className={`${styles.timelineItem} ${isActive ? styles.active : ''}`}
                                 onClick={() => onBlockSelect?.(block.id)}
                             >
@@ -251,7 +156,7 @@ export function TimelineInfinite({
                                     <div className={styles.leftSide}>
                                         <div className={styles.titleRow}>
                                             <span className={`${styles.position} ${isActive ? styles.activePosition : ''}`}>
-                                                {relativePos}
+                                                {index + 1}
                                             </span>
                                             <Text variant="body" className={styles.topicName}>
                                                 {block.topicName}

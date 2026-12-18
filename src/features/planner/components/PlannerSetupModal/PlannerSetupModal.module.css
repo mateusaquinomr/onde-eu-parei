@@ -1,0 +1,61 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--surface-overlay-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+}
+
+.modal {
+    background: var(--surface-modal);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 860px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--surface-shadow-4);
+    overflow: hidden;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    background: var(--surface-modal);
+    border-bottom: 1px solid var(--surface-border-muted);
+}
+
+.title {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-heading-modal);
+}
+
+.closeButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--text-body-secondary);
+    cursor: pointer;
+}
+
+.closeButton:hover {
+    background: var(--surface-button-secondary);
+    color: var(--color-primary);
+}
+
+.body {
+    overflow-y: auto;
+    padding: 8px;
+}

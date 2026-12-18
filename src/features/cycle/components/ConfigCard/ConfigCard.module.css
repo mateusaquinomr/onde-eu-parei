@@ -23,6 +23,10 @@
     color: blue !important;
 }
 
+.reconfigureButton.reconfigureButton:hover {
+    background-color: #e3f2fd !important;
+}
+
 .dates {
     display: flex;
     gap: 16px;
