@@ -114,3 +114,26 @@ export function getCompletedReviews(topics: Topic[]): ReviewListItem[] {
 
     return completed.sort((a, b) => b.reviewCount - a.reviewCount);
 }
+
+export function getUndoReviewState(studyData: {
+    reviewHistory?: ReviewHistoryItem[];
+    completedAt?: Date | string | null;
+} | undefined): {
+    reviewHistory: ReviewHistoryItem[];
+    lastReviewDate: Date | null;
+    nextReviewDate: Date | null;
+} {
+    const history = [...(studyData?.reviewHistory ?? [])];
+    history.pop();
+
+    const lastEntry = history[history.length - 1];
+    const lastReviewDate = lastEntry ? new Date(lastEntry.date) : null;
+    const baseDate = lastReviewDate
+        ?? (studyData?.completedAt ? new Date(studyData.completedAt) : new Date());
+
+    return {
+        reviewHistory: history,
+        lastReviewDate,
+        nextReviewDate: calculateNextReviewDate(baseDate, history),
+    };
+}

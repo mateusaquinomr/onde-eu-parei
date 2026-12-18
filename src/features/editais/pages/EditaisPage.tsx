@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Text } from '@/shared/components/ui/Text/Text';
 import { Button } from '@/shared/components/ui/Button/Button';
+import { useMediaQuery } from '@/shared/hooks/useMediaQuery';
 import { EditalFilters } from '../components/edital-filters/EditalFilters';
 import { EditalHeader } from '../components/edital-header/EditalHeader';
-import { NewEditalModal } from '../components/new-edital/NewEditalModal';
-import { ImportEditalModal } from '../components/import-edital/ImportEditalModal';
+import { NewEditalFlow } from '../components/new-edital/NewEditalFlow';
 import { ArchivedEditaisModal } from '../components/archived-editais/ArchivedEditaisModal';
 import { useEditais } from '../hooks/useEditais';
 import { useTopics } from '@/features/topics/hooks/useTopics';
@@ -18,10 +18,10 @@ const ACTIVE_FILTER_STORAGE_KEY = 'editais_active_filter';
 
 export function EditaisPage() {
     const navigate = useNavigate();
+    const isMobile = useMediaQuery('(max-width: 768px)');
     const { editais, loading: editaisLoading, refresh: refreshEditais, deleteEdital, updateEdital } = useEditais();
-    const { topics, loading: topicsLoading, createTopic, createMultipleTopics, refresh: refreshTopics } = useTopics();
+    const { topics, loading: topicsLoading, createTopic, refresh: refreshTopics } = useTopics();
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-    const [isImportModalOpen, setIsImportModalOpen] = useState(false);
     const [isNewEditalModalOpen, setIsNewEditalModalOpen] = useState(false);
     const [isArchivedModalOpen, setIsArchivedModalOpen] = useState(false);
     const [isTopMenuOpen, setIsTopMenuOpen] = useState(false);
@@ -73,19 +73,7 @@ export function EditaisPage() {
         refreshEditais();
     };
 
-    const handleImportTopics = async (topicsData: any[]) => {
-        await createMultipleTopics(topicsData);
-        setIsImportModalOpen(false);
-        refreshTopics();
-        refreshEditais();
-    };
-
-    const handleOpenImportModal = () => {
-        setIsNewEditalModalOpen(false);
-        setIsImportModalOpen(true);
-    };
-
-    const handleNewEditalCreated = () => {
+    const handleNewEditalCompleted = () => {
         refreshEditais();
         refreshTopics();
     };
@@ -167,18 +155,18 @@ export function EditaisPage() {
                         variant="secondary"
                         icon={<span className="material-icons">add</span>}
                         onClick={() => setIsNewEditalModalOpen(true)}
+                        aria-label="Novo edital"
                     >
-                        Novo edital
+                        {isMobile ? undefined : 'Novo edital'}
                     </Button>
 
                     <div className={styles.topMenuContainer}>
-                        <button
-                            className={styles.topMenuButton}
+                        <Button
+                            variant="ghost"
+                            icon={<span className="material-icons">more_vert</span>}
                             onClick={() => setIsTopMenuOpen(prev => !prev)}
                             aria-label="Mais opções"
-                        >
-                            <span className="material-icons">more_vert</span>
-                        </button>
+                        />
 
                         {isTopMenuOpen && (
                             <div className={styles.topMenuDropdown}>
@@ -241,15 +229,16 @@ export function EditaisPage() {
             ) : (
                 <div className={styles.topicsContainer}>
                     <div className={styles.topicsHeader}>
-                        <Text variant="cardTitle">
+                        <Text variant="cardTitle" className={styles.topicsTitle}>
                             Tópicos {activeFilter && activeEdital ? `- ${activeEdital.nome}` : ''}
                         </Text>
                         <Button
                             variant="primary"
                             icon={<span className="material-icons">add</span>}
                             onClick={() => setIsCreateModalOpen(true)}
+                            aria-label="Adicionar tópico"
                         >
-                            Adicionar tópico
+                            {isMobile ? undefined : 'Adicionar tópico'}
                         </Button>
                     </div>
 
@@ -260,11 +249,10 @@ export function EditaisPage() {
                 </div>
             )}
 
-            <NewEditalModal
+            <NewEditalFlow
                 isOpen={isNewEditalModalOpen}
                 onClose={handleCloseNewEditalModal}
-                onImportClick={handleOpenImportModal}
-                onEditalCreated={handleNewEditalCreated}
+                onCompleted={handleNewEditalCompleted}
                 editalParaEditar={editalParaEditar}
             />
 
@@ -272,12 +260,7 @@ export function EditaisPage() {
                 isOpen={isCreateModalOpen}
                 onClose={() => setIsCreateModalOpen(false)}
                 onSave={handleCreateTopic}
-            />
-
-            <ImportEditalModal
-                isOpen={isImportModalOpen}
-                onClose={() => setIsImportModalOpen(false)}
-                onImport={handleImportTopics}
+                defaultEditalId={activeFilter}
             />
 
             <ArchivedEditaisModal

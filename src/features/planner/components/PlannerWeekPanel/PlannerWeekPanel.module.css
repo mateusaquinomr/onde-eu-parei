@@ -1,0 +1,254 @@
+.container {
+    background: var(--surface-card);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--surface-shadow-1);
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--surface-border-muted);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--surface-border-muted);
+    background: var(--surface-panel);
+    color: var(--text-body-secondary);
+    cursor: pointer;
+}
+
+.navButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.navButton:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    color: var(--text-heading);
+}
+
+.navButton :global(.material-icons) {
+    font-size: 20px;
+}
+
+.editor > :first-child {
+    padding: 0;
+}
+
+.currentLink {
+    background: none;
+    border: none;
+    padding: 0 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.currentLink:hover {
+    text-decoration: underline;
+}
+
+.gridScroll {
+    position: relative;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    transition: opacity 0.15s;
+}
+
+.gridLoading {
+    opacity: 0.5;
+}
+
+@media (min-width: 1280px) {
+    .grid {
+        grid-template-columns: repeat(7, minmax(220px, 1fr));
+        gap: 8px;
+    }
+}
+
+.dayColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--surface-panel);
+    border: 1px solid var(--surface-border-muted);
+    border-radius: 12px;
+    padding: 10px;
+    min-width: 0;
+}
+
+.dayToday {
+    border-color: var(--color-primary);
+}
+
+.dayHeader {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.dayName {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-heading);
+}
+
+.dayDate {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.emptyDay {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    padding: 8px 0;
+    text-align: center;
+}
+
+.slot {
+    display: flex;
+    gap: 8px;
+    background: var(--surface-card);
+    border: 2px solid var(--surface-panel-border);
+    border-radius: 8px;
+    padding: 6px;
+}
+
+.slot_pendente,
+.slot_em_andamento {
+    background: var(--surface-card-background-active);
+    border-color: var(--color-primary);
+}
+
+.slot_parcial,
+.slot_nao_estudado {
+    background: var(--color-error-subtle);
+    border-style: dashed;
+    border-color: var(--color-error);
+}
+
+.slot_a_seguir {
+    background: var(--surface-card);
+    border-color: var(--surface-panel-border);
+}
+
+.slot_concluido {
+    background: var(--color-success-subtle);
+    border-color: var(--color-success);
+}
+
+.slotBar {
+    width: 4px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.slotBody {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    align-items: flex-start;
+}
+
+.slotTime {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-body-secondary);
+}
+
+.slotTopic {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-heading);
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.3;
+}
+
+.slotProgress {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+}
+
+.status {
+    font-size: 0.6rem;
+    font-weight: 700;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    padding: 1px 6px;
+    white-space: nowrap;
+}
+
+.status_em_andamento,
+.status_pendente {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+}
+
+.status_parcial,
+.status_nao_estudado {
+    background: transparent;
+    border-color: var(--color-error);
+    color: var(--color-error);
+}
+
+.status_a_seguir {
+    background: var(--surface-button-background);
+    color: var(--text-body-secondary);
+}
+
+.status_concluido {
+    background: var(--color-success-subtle);
+    color: var(--color-success);
+}
+
+:is(.slot_pendente, .slot_em_andamento) :is(.slotTime, .slotTopic) {
+    color: var(--color-primary);
+}
+
+:is(.slot_parcial, .slot_nao_estudado) :is(.slotTime, .slotTopic) {
+    color: var(--color-error);
+}
+
+.slot_concluido :is(.slotTime, .slotTopic, .slotProgress) {
+    color: var(--color-success);
+}
+
+.slot_concluido .slotTopic {
+    text-decoration: line-through;
+    text-decoration-color: var(--color-success);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 16px;
+    }
+}

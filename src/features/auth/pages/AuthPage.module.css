@@ -1,9 +1,9 @@
 .container {
-    min-height: 100vh;
+    flex: 1 0 auto;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1.5rem;
+    padding: 1rem 0 1.5rem;
 }
 
 .card {
@@ -24,12 +24,11 @@
     font-size: 1.75rem;
     margin-bottom: 0.25rem;
     font-weight: 700;
-    color: var(--color-primary);
+    color: #fff;
 }
 
 .subtitle {
-    color: var(--text-body-secondary);
-    font-size: 0.875rem;
+    color: #fff;
 }
 
 .footer {
@@ -55,6 +54,10 @@
 }
 
 @media (max-width: 640px) {
+    .container {
+        padding: 0.5rem 0 1.5rem;
+    }
+
     .card {
         padding: 1.5rem;
     }

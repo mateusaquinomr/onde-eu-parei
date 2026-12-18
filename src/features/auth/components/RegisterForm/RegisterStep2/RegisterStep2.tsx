@@ -63,12 +63,13 @@ export function RegisterStep2() {
 
                 <form onSubmit={handleSubmit} className={styles.form}>
                     <div className={styles.field}>
-                        <Text variant="label">Nome completo</Text>
+                        <Text variant="label" className={styles.labelAuth}>Nome completo</Text>
                         <Input
                             type="text"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            placeholder="João Silva"
+                            placeholder="Nome completo"
+                            className={styles.inputAuth}
                         />
                         {errors.name && (
                             <Text variant="helper" className={styles.errorText}>
@@ -78,12 +79,13 @@ export function RegisterStep2() {
                     </div>
 
                     <div className={styles.field}>
-                        <Text variant="label">Usuário (@)</Text>
+                        <Text variant="label" className={styles.labelAuth}>Nome de suário</Text>
                         <Input
                             type="text"
                             value={username}
                             onChange={(e) => setUsername(e.target.value.toLowerCase())}
-                            placeholder="joaosilva"
+                            placeholder="Nome de usuário"
+                            className={styles.inputAuth}
                         />
                         {errors.username && (
                             <Text variant="helper" className={styles.errorText}>
@@ -95,15 +97,15 @@ export function RegisterStep2() {
                         </Text>
                     </div>
 
-                    <div className={styles.field}>
-                        <Text variant="label">Foto de perfil</Text>
+                    {/* <div className={styles.field}>
+                        <Text variant="label" className={styles.labelAuth}>Foto de perfil</Text>
                         <div className={styles.avatarPlaceholder}>
-                            {/* <span className={styles.avatarIcon}>📷</span> */}
+                            <span className={styles.avatarIcon}>📷</span>
                             <Text variant="caption" className={styles.avatarText}>
                                 Em breve você poderá adicionar uma foto
                             </Text>
                         </div>
-                    </div>
+                    </div> */}
 
                     <div className={styles.buttonGroup}>
                         <Button type="button" variant="secondary" onClick={handleBack}>

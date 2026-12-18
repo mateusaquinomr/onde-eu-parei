@@ -1,0 +1,242 @@
+.wrapper {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 2rem 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.greeting {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--color-primary);
+}
+
+.subtitle {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    color: var(--text-body-secondary);
+}
+
+.hint {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+
+.listBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.progress {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1rem 1.125rem;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    background: var(--surface-card);
+    border: 1px solid var(--surface-card-border);
+    border-radius: 16px;
+    box-shadow: var(--surface-card-shadow);
+    -webkit-backdrop-filter: var(--surface-card-blur);
+    backdrop-filter: var(--surface-card-blur);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.step:hover:not(:disabled) {
+    border-color: var(--color-primary);
+}
+
+.step:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.marker {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--text-body-secondary);
+    border-radius: 50%;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.marker :global(.material-icons) {
+    font-size: 18px;
+    color: var(--text-inverse);
+}
+
+.text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.stepTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-heading);
+}
+
+.stepDescription {
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: var(--text-body-secondary);
+}
+
+.chevron {
+    flex-shrink: 0;
+    font-size: 24px;
+    color: var(--text-muted);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.step:hover:not(:disabled) .chevron {
+    color: var(--color-primary);
+    transform: translateX(2px);
+}
+
+.current {
+    background: var(--surface-card-background-active);
+    border-color: var(--color-primary);
+}
+
+.current .marker {
+    border-color: var(--color-primary);
+}
+
+.current .stepTitle {
+    color: var(--color-primary);
+}
+
+.done {
+    background: var(--color-success-subtle);
+    border-color: var(--color-success);
+}
+
+.done .marker {
+    background: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.done .stepTitle {
+    color: var(--color-success);
+    text-decoration: line-through;
+    text-decoration-color: var(--color-success);
+}
+
+.done .stepDescription {
+    color: var(--color-success);
+}
+
+.done .chevron {
+    color: var(--color-success);
+}
+
+.locked {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+    .wrapper {
+        padding: 1rem 0 0.5rem;
+        gap: 1.5rem;
+    }
+
+    .greeting {
+        font-size: 1.625rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .step {
+        gap: 0.875rem;
+        padding: 0.875rem 1rem;
+    }
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+}
+
+.actions:empty {
+    display: none;
+}
+
+.skipBody {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.skipText {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--text-body-secondary);
+}
+
+.skipActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+    .actions>button {
+        width: 100%;
+    }
+
+    .skipActions {
+        flex-direction: column-reverse;
+    }
+
+    .skipActions>button {
+        width: 100%;
+    }
+}

@@ -5,6 +5,7 @@ type TextVariant =
     | "pageTitle"
     | "cardSectionTitle"
     | "cardTitle"
+    | "modalTitle"
     | "body"
     | "label"
     | "buttonText"

@@ -33,9 +33,9 @@ export function SocialButtons({ disabled = true }: SocialButtonsProps) {
                         network="google"
                         size={18}
                     />
-                    <Text variant="caption">Google</Text>
+                    <Text variant="caption" className={styles.buttonText}>Continue com Google</Text>
                 </button>
-                <button
+                {/* <button
                     className={styles.socialButton}
                     onClick={() => handleClick('facebook')}
                     disabled={disabled}
@@ -56,7 +56,7 @@ export function SocialButtons({ disabled = true }: SocialButtonsProps) {
                         size={18}
                     />
                     <Text variant="caption">Twitter</Text>
-                </button>
+                </button> */}
             </div>
         </div>
     );

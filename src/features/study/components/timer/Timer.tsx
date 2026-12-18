@@ -122,7 +122,7 @@ export function Timer({
                 <div className={styles.confirmationContainer}>
                     <p className={styles.confirmationText}>
                         Concluir "{contentTitle}" agora? O bloco continua rodando normalmente
-                        com o próximo conteúdo — o tempo restante não é afetado.
+                        com o próximo conteúdo - o tempo restante não é afetado.
                     </p>
                     <div className={styles.confirmationButtons}>
                         <button

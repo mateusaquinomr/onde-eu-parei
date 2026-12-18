@@ -1,0 +1,320 @@
+.setup {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* background: var(--surface-card); */
+    border-radius: 12px;
+    padding: 24px;
+    /* box-shadow: var(--surface-shadow-1); */
+}
+
+.summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.summaryTotal {
+    display: flex;
+    flex-direction: column;
+    min-width: 90px;
+}
+
+.summaryValue {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.1;
+}
+
+.summaryLabel {
+    font-size: 0.75rem;
+    color: var(--text-body-secondary);
+}
+
+.summaryHint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.topicChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+}
+
+.topicChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-panel);
+    border: 1px solid var(--surface-border-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    color: var(--text-body-secondary);
+}
+
+.topicDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-panel);
+    border: 1px solid var(--surface-border-muted);
+    border-radius: 25px;
+    padding: 9px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-body-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.tab:hover {
+    border-color: var(--color-primary);
+}
+
+.tabActive {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--text-heading);
+}
+
+.tabBadge {
+    background: var(--color-primary);
+    color: var(--text-inverse);
+    border-radius: 999px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    font-size: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tabActive .tabBadge {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.dayPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.dayHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.dayTitle {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.dayActions {
+    display: flex;
+    gap: 6px;
+}
+
+.copyRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.copyLabel {
+    font-size: 0.8rem;
+    color: var(--text-body-secondary);
+}
+
+.copyChip {
+    background: var(--surface-panel);
+    border: 1px solid var(--surface-border-muted);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    color: var(--text-body-secondary);
+    cursor: pointer;
+}
+
+.copyChip:hover {
+    border-color: var(--color-primary);
+    color: var(--text-heading);
+}
+
+.emptyDay {
+    width: 100%;
+    text-align: center;
+    padding: 24px 12px;
+    border: 1px dashed var(--surface-border-muted);
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.slotList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.slotRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--surface-panel);
+    border: 1px solid var(--surface-border-muted);
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+.slotRowInvalid {
+    border-color: var(--feedback-error-text, #ef4444);
+}
+
+.slotColor {
+    width: 6px;
+    align-self: stretch;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.timeInput,
+.topicSelect {
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border-muted);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 0.85rem;
+    color: var(--text-body-secondary);
+    font-family: inherit;
+}
+
+.timeInput:focus,
+.topicSelect:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.topicSelect {
+    flex: 1;
+    min-width: 160px;
+}
+
+.timeSeparator {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.slotDuration {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-body-secondary);
+    min-width: 48px;
+    text-align: right;
+}
+
+.removeButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 25px;
+    width: 32px;
+    height: 32px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.removeButton:hover {
+    background: var(--surface-button-secondary);
+    color: var(--color-primary);
+}
+
+.removeButton :global(.material-icons) {
+    font-size: 20px;
+}
+
+.slotIssue {
+    flex-basis: 100%;
+    font-size: 0.75rem;
+    color: var(--feedback-error-text, #ef4444);
+    padding-left: 16px;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--surface-border-muted);
+    padding-top: 16px;
+}
+
+.footerNote {
+    font-size: 0.8rem;
+    color: var(--text-body-secondary);
+    flex: 1;
+    min-width: 200px;
+}
+
+.footerActions {
+    display: flex;
+    gap: 8px;
+}
+
+@media (max-width: 640px) {
+    .setup {
+        padding: 16px;
+    }
+
+    .summary {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .topicChips {
+        flex: none;
+        width: 100%;
+    }
+
+    .topicSelect {
+        flex-basis: 100%;
+    }
+}

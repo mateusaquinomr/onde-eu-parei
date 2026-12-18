@@ -4,18 +4,61 @@
     gap: 12px;
 }
 
-.header {
+.tabs {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    gap: 4px;
 }
 
-.title {
-    font-size: var(--font-size-lg);
+.tabButton {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 5px 8px;
+    font-size: var(--font-size-xs);
     font-weight: 600;
-    color: var(--text-heading);
-    letter-spacing: 0.5px;
-    margin: 0;
+    color: var(--text-body-secondary);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.tabButton:hover:not(.tabActive) {
+    color: var(--color-primary);
+    background: var(--surface-button-secondary-active);
+}
+
+.tabActive {
+    background: var(--surface-button-secondary);
+    color: var(--color-primary);
+}
+
+.tabActive:hover {
+    color: var(--color-primary);
+}
+
+.periodHint {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.moreButton {
+    align-self: center;
+    background: none;
+    border: none;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.moreButton:hover:not(:disabled) {
+    text-decoration: underline;
+}
+
+.moreButton:disabled {
+    opacity: 0.6;
+    cursor: default;
 }
 
 .addButton {
@@ -280,11 +323,11 @@
 }
 
 .deleteButton .material-icons {
-    font-size: 5px;
+    font-size: 3px;
 }
 
 .deleteButton:hover {
-    color: var(--feedback-error-text);
+    color: var(--color-primary);
     background: var(--feedback-error-bg);
 }
 

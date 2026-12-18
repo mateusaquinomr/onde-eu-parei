@@ -1,5 +1,6 @@
 import NavIcon from '@/shared/components/ui/NavIcon/NavIcon';
 import { useTheme } from '@/contexts/ThemeContext';
+import { useStudyMode } from '@/features/planner/hooks/useStudyMode';
 import styles from './Sidebar.module.css';
 
 import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined';
@@ -11,12 +12,15 @@ import LoopIcon from '@mui/icons-material/Loop';
 import SpeedOutlinedIcon from '@mui/icons-material/SpeedOutlined';
 import DonutLargeOutlinedIcon from '@mui/icons-material/DonutLargeOutlined';
 import DonutLargeIcon from '@mui/icons-material/DonutLarge';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import SpeedIcon from '@mui/icons-material/Speed';
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 
 export const Sidebar = () => {
     const { theme, toggleTheme } = useTheme();
+    const { mode } = useStudyMode();
 
     return (
         <aside className={styles.sidebar}>
@@ -37,9 +41,9 @@ export const Sidebar = () => {
 
                 <NavIcon
                     to="/cycle"
-                    iconOutline={<DonutLargeOutlinedIcon />}
-                    iconFilled={<DonutLargeIcon />}
-                    label="Ciclo"
+                    iconOutline={mode === 'planner' ? <CalendarMonthOutlinedIcon /> : <DonutLargeOutlinedIcon />}
+                    iconFilled={mode === 'planner' ? <CalendarMonthIcon /> : <DonutLargeIcon />}
+                    label="Planejamento"
                 />
 
                 <NavIcon

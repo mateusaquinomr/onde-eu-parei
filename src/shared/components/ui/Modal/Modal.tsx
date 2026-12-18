@@ -50,10 +50,10 @@ export function Modal({ isOpen, onClose, children, title, size = 'medium' }: Mod
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className={styles.header}>
-                    {title && <Text variant="cardTitle">{title}</Text>}
+                    {title && <Text variant="modalTitle">{title}</Text>}
                     <Button
                         variant="ghost"
-                        icon={<span>x</span>}
+                        icon={<span className="material-icons">close</span>}
                         onClick={onClose}
                         className={styles.closeButton}
                         aria-label="Fechar"

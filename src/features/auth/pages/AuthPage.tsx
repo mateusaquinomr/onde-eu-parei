@@ -54,7 +54,7 @@ export function AuthPage() {
 
                 {mode === 'register' && (
                     <div className={styles.footer}>
-                        <Text variant="caption">Já tem uma conta?</Text>
+                        <Text variant="caption" className={styles.subtitle}>Já tem uma conta?</Text>
                         <button
                             className={styles.linkButton}
                             onClick={() => navigate('/login')}
@@ -66,7 +66,7 @@ export function AuthPage() {
 
                 {mode === 'login' && (
                     <div className={styles.footer}>
-                        <Text variant="caption">Não tem uma conta?</Text>
+                        <Text variant="caption" className={styles.subtitle}>Não tem uma conta?</Text>
                         <button
                             className={styles.linkButton}
                             onClick={() => navigate('/register')}

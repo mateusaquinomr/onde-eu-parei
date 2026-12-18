@@ -53,6 +53,7 @@ export function LoginForm() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="E-mail ou usuário"
                     disabled={isLoading}
+                    className={styles.inputAuth}
                 />
                 {errors.email && (
                     <Text variant="helper" className={styles.errorText}>
@@ -68,6 +69,7 @@ export function LoginForm() {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Senha"
                     disabled={isLoading}
+                    className={styles.inputAuth}
                 />
                 {errors.password && (
                     <Text variant="helper" className={styles.errorText}>

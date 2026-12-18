@@ -65,6 +65,18 @@
     font-weight: bold;
 }
 
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.logoImage {
+    height: 50px;
+    width: auto;
+    color: var(--color-primary);
+}
+
 .userButtonContainer {
     position: relative;
 }
@@ -249,6 +261,10 @@
 @media (max-width: 640px) {
     .topNavbar {
         padding: 0.75rem 1rem;
+    }
+
+    .logoPlaceholder {
+        display: none;
     }
 
     .userButton {

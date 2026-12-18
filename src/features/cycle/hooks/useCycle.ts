@@ -3,7 +3,11 @@ import type { Cycle, CycleConfig, CycleRule, CycleSummary, CycleBlock } from '..
 import { cycleService } from '../services/cycleService';
 import { useTopics } from '../../topics/hooks/useTopics';
 
-export function useCycle() {
+interface UseCycleOptions {
+    autoOpenConfigModal?: boolean;
+}
+
+export function useCycle({ autoOpenConfigModal = true }: UseCycleOptions = {}) {
     const { topics } = useTopics();
     const [currentCycle, setCurrentCycle] = useState<Cycle | null>(null);
     const [cycleSummary, setCycleSummary] = useState<CycleSummary>({
@@ -37,10 +41,10 @@ export function useCycle() {
                 ]);
                 setCurrentCycle(activeCycle);
                 setCycleSummary(summary);
-                setIsConfigModalOpen(!activeCycle);
+                if (autoOpenConfigModal) setIsConfigModalOpen(!activeCycle);
             } catch (error) {
                 console.error('Erro ao carregar dados:', error);
-                setIsConfigModalOpen(true);
+                if (autoOpenConfigModal) setIsConfigModalOpen(true);
             } finally {
                 setLoading(false);
             }
@@ -158,6 +162,14 @@ export function useCycle() {
         setCurrentStep(1);
     }, []);
 
+    const openConfigModalSelectingAll = useCallback(() => {
+        if (config.selectedTopics.length === 0) {
+            setConfig(prev => ({ ...prev, selectedTopics: topics.map(topic => topic.id) }));
+        }
+        setIsConfigModalOpen(true);
+        setCurrentStep(1);
+    }, [config.selectedTopics.length, topics]);
+
     const closeConfigModal = useCallback(() => {
         setIsConfigModalOpen(false);
         setCurrentStep(1);
@@ -182,6 +194,7 @@ export function useCycle() {
         nextStep,
         prevStep,
         openConfigModal,
+        openConfigModalSelectingAll,
         closeConfigModal
     };
-}
+}

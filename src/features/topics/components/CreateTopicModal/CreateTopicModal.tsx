@@ -9,6 +9,7 @@ interface CreateTopicModalProps {
     isOpen: boolean;
     onClose: () => void;
     onSave: (topicData: CreateTopicDTO) => void;
+    defaultEditalId?: string | null;
 }
 
 const createFullContent = (title: string, importance: ImportanceLevel, order: number): Content => ({
@@ -30,7 +31,7 @@ const createFullContent = (title: string, importance: ImportanceLevel, order: nu
     }
 });
 
-export function CreateTopicModal({ isOpen, onClose, onSave }: CreateTopicModalProps) {
+export function CreateTopicModal({ isOpen, onClose, onSave, defaultEditalId }: CreateTopicModalProps) {
     const [step, setStep] = useState(1);
     const [topicData, setTopicData] = useState<Partial<CreateTopicDTO>>({});
 
@@ -69,6 +70,10 @@ export function CreateTopicModal({ isOpen, onClose, onSave }: CreateTopicModalPr
         createFullContent(c.title, c.importance, index)
     );
 
+    const step1InitialData = 'editalId' in topicData
+        ? topicData
+        : { ...topicData, editalId: defaultEditalId ?? undefined };
+
     return (
         <div className={styles.overlay}>
             <div className={styles.modal}>
@@ -80,7 +85,7 @@ export function CreateTopicModal({ isOpen, onClose, onSave }: CreateTopicModalPr
                 <div className={styles.content}>
                     {step === 1 ? (
                         <Step1BasicInfo
-                            initialData={topicData}
+                            initialData={step1InitialData}
                             onNext={handleNext}
                             onCancel={handleClose}
                         />
@@ -95,4 +100,4 @@ export function CreateTopicModal({ isOpen, onClose, onSave }: CreateTopicModalPr
             </div>
         </div>
     );
-}
+}

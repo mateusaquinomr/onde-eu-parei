@@ -1,5 +1,6 @@
 .container {
-    min-height: 100vh;
+    /* min-height: 100vh; */
+    flex: 1 0 auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -23,7 +24,8 @@
 .title {
     font-size: 1.75rem;
     margin-bottom: 0.25rem;
-    color: var(--color-primary);
+    /* color: var(--color-primary); */
+    color: #fff;
 }
 
 .stepHint {
@@ -32,11 +34,11 @@
     padding: 0.25rem 0.75rem;
     border-radius: 20px;
     margin-bottom: 0.75rem;
-    color: var(--text-body-secondary);
+    color: #fff;
 }
 
 .subtitle {
-    color: var(--text-body-secondary);
+    color: #fff;
 }
 
 .templatesGrid {
@@ -69,7 +71,7 @@
 .templateCard.selected {
     border-color: var(--color-primary);
     background: var(--color-primary-subtle);
-    box-shadow: 0 4px 12px var(--color-primary-subtle);
+    box-shadow: 0 1px 8px var(--color-primary-subtle);
 }
 
 .templateIcon {
@@ -99,6 +101,10 @@
 }
 
 @media (max-width: 640px) {
+    .container {
+        padding: 0.5rem 0 1.5rem;
+    }
+
     .card {
         padding: 1.5rem;
     }
@@ -107,15 +113,84 @@
         font-size: 1.5rem;
     }
 
-    .buttonGroup {
-        flex-direction: column;
-    }
 
     .buttonGroup button {
         width: 100%;
     }
 
     .templatesGrid {
-        grid-template-columns: 1fr;
+        /* grid-template-columns: 1fr; */
     }
+}
+
+.cardWide {
+    max-width: 900px;
+}
+
+.errorBox {
+    background: var(--feedback-error-bg);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+
+.errorText {
+    color: var(--feedback-error-text);
+}
+
+.searchInput {
+    width: 100%;
+    margin-bottom: 1rem;
+    background-color: var(--surface-card);
+    color: #fff;
+}
+
+.searchInput::placeholder {
+    color: var(--color-gray-200);
+}
+
+
+.templateList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 4px;
+    margin-bottom: 2rem;
+}
+
+.templateRow {
+    background: var(--surface-panel);
+    border: 2px solid var(--surface-border-muted);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    text-align: left;
+    color: var(--text-body-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.templateRow:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-subtle);
+}
+
+.emptyList {
+    text-align: center;
+    padding: 1.5rem 0;
+    color: #fff;
+}
+
+.editorWrapper {
+    margin-bottom: 1.5rem;
+}
+
+.modeIcon {
+    font-size: 2.5rem;
+    color: var(--color-primary);
 }

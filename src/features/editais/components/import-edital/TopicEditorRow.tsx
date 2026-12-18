@@ -15,6 +15,7 @@ interface TopicEditorRowProps {
     difficulty: 'facil' | 'medio' | 'dificil';
     contents: Content[];
     index: number;
+    initialEditing?: boolean;
     onUpdate: (id: string, field: string, value: any) => void;
     onDelete: (id: string) => void;
     onUpdateContent: (topicId: string, contentId: string, title: string, importance: 'pouco' | 'normal' | 'muita') => void;
@@ -53,14 +54,15 @@ export function TopicEditorRow({
     difficulty,
     contents,
     index,
+    initialEditing = false,
     onUpdate,
     onDelete,
     onUpdateContent,
     onDeleteContent,
     onAddContent
 }: TopicEditorRowProps) {
-    const [isExpanded, setIsExpanded] = useState(false);
-    const [isEditingName, setIsEditingName] = useState(false);
+    const [isExpanded, setIsExpanded] = useState(initialEditing);
+    const [isEditingName, setIsEditingName] = useState(initialEditing);
     const [editName, setEditName] = useState(name);
     const [newContentTitle, setNewContentTitle] = useState('');
     const [newContentImportance, setNewContentImportance] = useState<'pouco' | 'normal' | 'muita'>('normal');
@@ -117,17 +119,20 @@ export function TopicEditorRow({
                             onBlur={handleSaveName}
                             onKeyDown={handleKeyDown}
                             className={styles.topicNameInput}
+                            placeholder="Nome do tópico"
                             autoFocus
                         />
                     ) : (
                         <div
                             className={styles.topicName}
-                            onDoubleClick={() => setIsEditingName(true)}
-                            title="Duplo clique para editar"
+                            onClick={() => setIsEditingName(true)}
+                            title="Clique para editar"
                         >
                             <span className={styles.topicIndex}>{index}</span>
-                            {name}
-                            <span className={styles.editIcon}>edit</span>
+                            <span className={styles.topicNameText}>
+                                {name || <span className={styles.namePlaceholder}>Tópico sem nome</span>}
+                                <span className={styles.editIcon} aria-hidden="true">edit</span>
+                            </span>
                         </div>
                     )}
                 </div>
@@ -234,4 +239,4 @@ export function TopicEditorRow({
             )}
         </div>
     );
-}
+}

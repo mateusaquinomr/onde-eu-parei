@@ -32,7 +32,7 @@
 
 .timeValue {
     color: var(--color-primary);
-    font-size: 26px;
+    /* font-size: 26px; */
     font-weight: 600;
 }
 

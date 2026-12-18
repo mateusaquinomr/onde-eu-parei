@@ -1,312 +1,138 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/shared/components/ui/Button/Button';
-import { Text } from '@/shared/components/ui/Text/Text';
-import { TopicEditorRow } from './TopicEditorRow';
-import { enemTopicsData, type EnemTopic } from '../../data/templates/enemTopicsData';
-import { aleceSMDTopicsData, type AleceTopic } from '../../data/templates/aleceSMDTopicsData';
-import { ibgeTopicsData, type IbgeTopic } from '../../data/templates/ibgeTopicsData';
-import { ifpiTopicsData, type IfpiTopic } from '../../data/templates/ifpiTopicsData';
-import { useEditais } from '../../hooks/useEditais';
+import { ImportEditalEditor } from './ImportEditalEditor';
+import { editaisService } from '../../services/editaisService';
+import {
+    EDITAL_TEMPLATES,
+    buildEditableTopics,
+    type EditalTemplate
+} from '../../data/templates/templatesRegistry';
+import { parseDateInputAsUTC } from '../../utils/parseDateInputAsUTC';
+import type { EditalDraft } from '../../types/edital.types';
+import type { EditableTopic } from '../../types/import-edital.types';
 import styles from './ImportEditalModal.module.css';
 
 interface ImportEditalModalProps {
     isOpen: boolean;
     onClose: () => void;
-    onImport: (topics: any[]) => void;
+    onImport: (topics: any[]) => void | Promise<void>;
+    onBack?: () => void;
+    manualDraft?: EditalDraft | null;
+    initialTopics?: EditableTopic[];
+    onBackToManual?: (topics: EditableTopic[]) => void;
 }
 
 type Step = 'template' | 'editor';
 
-interface EditableContent {
-    id: string;
-    title: string;
-    importance: 'pouco' | 'normal' | 'muita';
-}
-
-interface EditableTopic {
-    id: string;
-    name: string;
-    notebookColor: 'azul' | 'amarelo' | 'vermelho' | 'verde' | 'rosa' | 'preto';
-    difficulty: 'facil' | 'medio' | 'dificil';
-    editalId: string;
-    contents: EditableContent[];
-}
-
-export function ImportEditalModal({ isOpen, onClose, onImport }: ImportEditalModalProps) {
+export function ImportEditalModal({
+    isOpen,
+    onClose,
+    onImport,
+    onBack,
+    manualDraft,
+    initialTopics,
+    onBackToManual
+}: ImportEditalModalProps) {
     const [step, setStep] = useState<Step>('template');
-    const [selectedTemplate, setSelectedTemplate] = useState<'enem' | 'alece-smd' | 'ibge' | 'ifpi' | null>(null);
+    const [selectedTemplate, setSelectedTemplate] = useState<EditalTemplate | null>(null);
     const [topics, setTopics] = useState<EditableTopic[]>([]);
-    const { createEdital, editais, refresh: refreshEditais } = useEditais();
+    const [isImporting, setIsImporting] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
+    const isManual = !!manualDraft;
+
+    useEffect(() => {
+        if (!isOpen) return;
+
+        setError(null);
+        setSelectedTemplate(null);
+
+        if (manualDraft) {
+            setTopics(initialTopics ?? []);
+            setStep('editor');
+        } else {
+            setTopics([]);
+            setStep('template');
+        }
+    }, [isOpen, manualDraft]);
 
     if (!isOpen) return null;
 
-    const handleSelectTemplate = async (template: 'enem' | 'alece-smd' | 'ibge' | 'ifpi') => {
+    const hasBlankName = topics.some(topic => !topic.name.trim());
+    const canSave = topics.length > 0 && !hasBlankName && !isImporting;
+
+    const handleSelectTemplate = (template: EditalTemplate) => {
         setSelectedTemplate(template);
-
-        if (template === 'enem') {
-            let editalId = '';
-
-            try {
-                await refreshEditais();
-                const editalEncontrado = editais.find(e => e.nome === 'ENEM');
-
-                if (!editalEncontrado) {
-                    const novoEdital = await createEdital({
-                        nome: 'ENEM',
-                        banca: 'INEP',
-                        dataProva: new Date('2026-11-05'),
-                        local: 'Nacional'
-                    });
-                    editalId = novoEdital.id;
-                    await refreshEditais();
-                } else {
-                    editalId = editalEncontrado.id;
-                }
-            } catch (error) {
-                console.error('Erro ao criar/verificar edital:', error);
-                const editalExistente = editais.find(e => e.nome === 'ENEM');
-                editalId = editalExistente ? editalExistente.id : 'enem';
-            }
-
-            const loadedTopics: EditableTopic[] = enemTopicsData.map((topic: EnemTopic) => ({
-                id: crypto.randomUUID(),
-                name: topic.name,
-                notebookColor: topic.notebookColor,
-                difficulty: topic.difficulty,
-                editalId: editalId,
-                contents: topic.contents.map(content => ({
-                    id: crypto.randomUUID(),
-                    title: content.title,
-                    importance: content.importance
-                }))
-            }));
-
-            setTopics(loadedTopics);
-        }
-
-        if (template === 'alece-smd') {
-            let editalId = '';
-
-            try {
-                await refreshEditais();
-                const editalEncontrado = editais.find(e => e.nome === 'ALECE - SMD');
-
-                if (!editalEncontrado) {
-                    const novoEdital = await createEdital({
-                        nome: 'ALECE - SMD',
-                        banca: 'ALECE',
-                        dataProva: new Date('2026-12-15'),
-                        local: 'Ceará'
-                    });
-                    editalId = novoEdital.id;
-                    await refreshEditais();
-                } else {
-                    editalId = editalEncontrado.id;
-                }
-            } catch (error) {
-                console.error('Erro ao criar/verificar edital:', error);
-                const editalExistente = editais.find(e => e.nome === 'ALECE - SMD');
-                editalId = editalExistente ? editalExistente.id : 'alece-smd';
-            }
-
-            const loadedTopics: EditableTopic[] = aleceSMDTopicsData.map((topic: AleceTopic) => ({
-                id: crypto.randomUUID(),
-                name: topic.name,
-                notebookColor: topic.notebookColor,
-                difficulty: topic.difficulty,
-                editalId: editalId,
-                contents: topic.contents.map(content => ({
-                    id: crypto.randomUUID(),
-                    title: content.title,
-                    importance: content.importance
-                }))
-            }));
-
-            setTopics(loadedTopics);
-        }
-
-        if (template === 'ibge') {
-            let editalId = '';
-
-            try {
-                await refreshEditais();
-                const editalEncontrado = editais.find(e => e.nome === 'IBGE - Analista Censitário - TI');
-
-                if (!editalEncontrado) {
-                    const novoEdital = await createEdital({
-                        nome: 'IBGE - Analista Censitário - TI',
-                        banca: 'IBGE',
-                        dataProva: new Date('2026-12-15'),
-                        local: 'Nacional'
-                    });
-                    editalId = novoEdital.id;
-                    await refreshEditais();
-                } else {
-                    editalId = editalEncontrado.id;
-                }
-            } catch (error) {
-                console.error('Erro ao criar/verificar edital:', error);
-                const editalExistente = editais.find(e => e.nome === 'IBGE - Analista Censitário - TI');
-                editalId = editalExistente ? editalExistente.id : 'ibge';
-            }
-
-            const loadedTopics: EditableTopic[] = ibgeTopicsData.map((topic: IbgeTopic) => ({
-                id: crypto.randomUUID(),
-                name: topic.name,
-                notebookColor: topic.notebookColor,
-                difficulty: topic.difficulty,
-                editalId: editalId,
-                contents: topic.contents.map(content => ({
-                    id: crypto.randomUUID(),
-                    title: content.title,
-                    importance: content.importance
-                }))
-            }));
-
-            setTopics(loadedTopics);
-        }
-
-        if (template === 'ifpi') {
-            let editalId = '';
-
-            try {
-                await refreshEditais();
-                const editalEncontrado = editais.find(e => e.nome === 'IFPI');
-
-                if (!editalEncontrado) {
-                    const novoEdital = await createEdital({
-                        nome: 'IFPI',
-                        banca: 'IDECAN',
-                        dataProva: new Date('2026-10-18'),
-                        local: 'Piauí'
-                    });
-                    editalId = novoEdital.id;
-                    await refreshEditais();
-                } else {
-                    editalId = editalEncontrado.id;
-                }
-            } catch (error) {
-                console.error('Erro ao criar/verificar edital:', error);
-                const editalExistente = editais.find(e => e.nome === 'IFPI');
-                editalId = editalExistente ? editalExistente.id : 'ifpi';
-            }
-
-            const loadedTopics: EditableTopic[] = ifpiTopicsData.map((topic: IfpiTopic) => ({
-                id: crypto.randomUUID(),
-                name: topic.name,
-                notebookColor: topic.notebookColor,
-                difficulty: topic.difficulty,
-                editalId: editalId,
-                contents: topic.contents.map(content => ({
-                    id: crypto.randomUUID(),
-                    title: content.title,
-                    importance: content.importance
-                }))
-            }));
-
-            setTopics(loadedTopics);
-        }
-
+        setTopics(buildEditableTopics(template));
+        setError(null);
         setStep('editor');
     };
 
-    const handleUpdateTopic = (topicId: string, field: string, value: any) => {
-        setTopics(prev => prev.map(topic =>
-            topic.id === topicId ? { ...topic, [field]: value } : topic
-        ));
-    };
+    const handleImport = async () => {
+        const meta = selectedTemplate
+            ? {
+                nome: selectedTemplate.nome,
+                banca: selectedTemplate.banca,
+                dataProva: new Date(selectedTemplate.dataProva),
+                local: selectedTemplate.local
+            }
+            : manualDraft
+                ? {
+                    nome: manualDraft.nome,
+                    banca: manualDraft.banca,
+                    dataProva: parseDateInputAsUTC(manualDraft.dataProva),
+                    local: manualDraft.local
+                }
+                : null;
 
-    const handleDeleteTopic = (topicId: string) => {
-        setTopics(prev => prev.filter(topic => topic.id !== topicId));
-    };
+        if (!meta || !canSave) return;
 
-    const handleUpdateContent = (
-        topicId: string,
-        contentId: string,
-        title: string,
-        importance: 'pouco' | 'normal' | 'muita'
-    ) => {
-        setTopics(prev => prev.map(topic => {
-            if (topic.id !== topicId) return topic;
+        setIsImporting(true);
+        setError(null);
 
-            return {
-                ...topic,
-                contents: topic.contents.map(content =>
-                    content.id === contentId
-                        ? { ...content, title, importance }
-                        : content
-                )
-            };
-        }));
-    };
+        try {
+            const existentes = await editaisService.getAll();
+            const edital =
+                existentes.find(e => e.nome === meta.nome) ??
+                (await editaisService.create(meta));
 
-    const handleDeleteContent = (topicId: string, contentId: string) => {
-        setTopics(prev => prev.map(topic => {
-            if (topic.id !== topicId) return topic;
+            const topicsToImport = topics.map(topic => ({
+                name: topic.name,
+                notebookColor: topic.notebookColor,
+                difficulty: topic.difficulty,
+                editalId: edital.id,
+                tags: [],
+                contents: topic.contents.map(content => ({
+                    title: content.title,
+                    importance: content.importance
+                }))
+            }));
 
-            return {
-                ...topic,
-                contents: topic.contents.filter(content => content.id !== contentId)
-            };
-        }));
-    };
-
-    const handleAddContent = (
-        topicId: string,
-        newContent: {
-            title: string;
-            importance: 'pouco' | 'normal' | 'muita';
+            await onImport(topicsToImport);
+            handleClose();
+        } catch (err) {
+            console.error('Erro ao criar/verificar edital:', err);
+            setError('Não foi possível criar o edital. Tente novamente.');
+        } finally {
+            setIsImporting(false);
         }
-    ) => {
-        setTopics(prev => prev.map(topic => {
-            if (topic.id !== topicId) return topic;
-
-            return {
-                ...topic,
-                contents: [
-                    ...topic.contents,
-                    {
-                        id: crypto.randomUUID(),
-                        title: newContent.title,
-                        importance: newContent.importance
-                    }
-                ]
-            };
-        }));
-    };
-
-    const handleImport = () => {
-        const topicsToImport = topics.map(topic => ({
-            name: topic.name,
-            notebookColor: topic.notebookColor,
-            difficulty: topic.difficulty,
-            editalId: topic.editalId,
-            tags: [],
-            contents: topic.contents.map(content => ({
-                title: content.title,
-                importance: content.importance
-            }))
-        }));
-
-        onImport(topicsToImport);
-        handleClose();
     };
 
     const handleClose = () => {
         setStep('template');
         setSelectedTemplate(null);
         setTopics([]);
+        setError(null);
         onClose();
     };
 
-    const templateTitle =
-        selectedTemplate === 'enem'
-            ? 'ENEM'
-            : selectedTemplate === 'alece-smd'
-                ? 'ALECE - SMD'
-                : selectedTemplate === 'ibge'
-                    ? 'IBGE - TI'
-                    : 'IFPI';
+    const handleBackFromEditor = () => {
+        if (isManual) {
+            onBackToManual?.(topics);
+            return;
+        }
+        setStep('template');
+    };
 
     if (step === 'template') {
         return (
@@ -321,52 +147,33 @@ export function ImportEditalModal({ isOpen, onClose, onImport }: ImportEditalMod
 
                     <div className={styles.content}>
                         <div className={styles.templatesGrid}>
-                            <button
-                                className={styles.templateCard}
-                                onClick={() => handleSelectTemplate('enem')}
-                            >
-                                <h3 className={styles.templateTitle}>ENEM</h3>
-                                <p className={styles.templateDescription}>
-                                    Modelo com matérias da matriz curricular oficial do ENEM
-                                </p>
-                            </button>
-
-                            <button
-                                className={styles.templateCard}
-                                onClick={() => handleSelectTemplate('alece-smd')}
-                            >
-                                <h3 className={styles.templateTitle}>ALECE - SMD</h3>
-                                <p className={styles.templateDescription}>
-                                    Analista Legislativo - Sistemas e Mídias Digitais
-                                </p>
-                            </button>
-
-                            <button
-                                className={styles.templateCard}
-                                onClick={() => handleSelectTemplate('ibge')}
-                            >
-                                <h3 className={styles.templateTitle}>IBGE - TI</h3>
-                                <p className={styles.templateDescription}>
-                                    Analista Censitário - Tecnologia da Informação
-                                </p>
-                            </button>
-
-                            <button
-                                className={styles.templateCard}
-                                onClick={() => handleSelectTemplate('ifpi')}
-                            >
-                                <h3 className={styles.templateTitle}>IFPI</h3>
-                                <p className={styles.templateDescription}>
-                                    Técnico-Administrativo em Educação - Tecnologia da Informação
-                                </p>
-                            </button>
+                            {EDITAL_TEMPLATES.map(template => (
+                                <button
+                                    key={template.id}
+                                    className={styles.templateCard}
+                                    onClick={() => handleSelectTemplate(template)}
+                                >
+                                    <h3 className={styles.templateTitle}>{template.title}</h3>
+                                    <p className={styles.templateDescription}>
+                                        {template.description}
+                                    </p>
+                                </button>
+                            ))}
                         </div>
                     </div>
 
                     <div className={styles.footer}>
-                        <Button variant="ghost" onClick={handleClose}>
-                            Cancelar
-                        </Button>
+                        <div className={styles.footerSecondary}>
+                            {onBack && (
+                                <Button variant="ghost" onClick={onBack}>
+                                    <span className="material-icons">arrow_back</span>
+                                    Voltar
+                                </Button>
+                            )}
+                            <Button variant="ghost" onClick={handleClose}>
+                                Cancelar
+                            </Button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -378,7 +185,9 @@ export function ImportEditalModal({ isOpen, onClose, onImport }: ImportEditalMod
             <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
                 <div className={styles.header}>
                     <h2 className={styles.title}>
-                        Importar tópicos - {templateTitle}
+                        {isManual
+                            ? `Novo edital - ${manualDraft?.nome}`
+                            : `Importar tópicos - ${selectedTemplate?.title}`}
                     </h2>
                     <button className={styles.closeButton} onClick={handleClose}>
                         <span className="material-icons">close</span>
@@ -386,57 +195,36 @@ export function ImportEditalModal({ isOpen, onClose, onImport }: ImportEditalMod
                 </div>
 
                 <div className={styles.content}>
-                    <div className={styles.topicsEditor}>
-                        <div className={styles.editorHeader}>
-                            <div></div>
-                            <div className={styles.headerTopic}>Tópico</div>
-                            <div className={styles.headerCaderno}>Caderno</div>
-                            <div className={styles.headerDifficulty}>Dificuldade</div>
-                            <div className={styles.headerActions}></div>
-                        </div>
-
-                        <div className={styles.topicsList}>
-                            {topics.map((topic, idx) => (
-                                <TopicEditorRow
-                                    key={topic.id}
-                                    id={topic.id}
-                                    name={topic.name}
-                                    notebookColor={topic.notebookColor}
-                                    difficulty={topic.difficulty}
-                                    contents={topic.contents}
-                                    index={idx + 1}
-                                    onUpdate={handleUpdateTopic}
-                                    onDelete={handleDeleteTopic}
-                                    onUpdateContent={handleUpdateContent}
-                                    onDeleteContent={handleDeleteContent}
-                                    onAddContent={handleAddContent}
-                                />
-                            ))}
-                        </div>
-
-                        {topics.length === 0 && (
-                            <div className={styles.emptyTopics}>
-                                <Text variant="body">Nenhum tópico para importar</Text>
-                            </div>
-                        )}
-                    </div>
+                    <ImportEditalEditor
+                        topics={topics}
+                        onChange={setTopics}
+                        emptyMessage={isManual ? 'Adicione ao menos um tópico para criar o edital' : undefined}
+                    />
                 </div>
 
                 <div className={styles.footer}>
-                    <Button variant="ghost" onClick={() => setStep('template')}>
-                        <span className="material-icons">arrow_back</span>
-                        Voltar
-                    </Button>
-                    <Button variant="ghost" onClick={handleClose}>
-                        Cancelar
-                    </Button>
+                    {error && <span className={styles.errorText}>{error}</span>}
+                    {!error && hasBlankName && (
+                        <span className={styles.hintText}>Dê um nome a todos os tópicos</span>
+                    )}
+                    <div className={styles.footerSecondary}>
+                        <Button variant="ghost" onClick={handleBackFromEditor} disabled={isImporting}>
+                            <span className="material-icons">arrow_back</span>
+                            Voltar
+                        </Button>
+                        {/* <Button variant="ghost" onClick={handleClose} disabled={isImporting}>
+                            Cancelar
+                        </Button> */}
+                    </div>
 
                     <Button
                         variant="primary"
                         onClick={handleImport}
-                        disabled={topics.length === 0}
+                        disabled={!canSave}
                     >
-                        Importar {topics.length} tópico(s)
+                        {isImporting
+                            ? (isManual ? 'Criando...' : 'Importando...')
+                            : (isManual ? 'Criar edital' : `Importar ${topics.length} tópico(s)`)}
                     </Button>
                 </div>
             </div>

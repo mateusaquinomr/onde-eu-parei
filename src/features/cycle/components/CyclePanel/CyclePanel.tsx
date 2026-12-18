@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Text } from '@/shared/components/ui/Text/Text';
 import { Button } from '@/shared/components/ui/Button/Button';
+import { Coachmark } from '@/shared/components/ui/Coachmark/Coachmark';
+import { DiscardChangesModal } from '@/shared/components/ui/DiscardChangesModal/DiscardChangesModal';
 import { TimelineInfinite } from '../TimelineInfinite/TimelineInfinite';
 import { BlocksEditView } from '../BlocksEditView/BlocksEditView';
 import type { Cycle, CycleBlock } from '../../types/cycle.types';
@@ -30,6 +32,7 @@ export function CyclePanel({ cycle, onReconfigure, onSaveBlocks }: CyclePanelPro
     const [isEditing, setIsEditing] = useState(false);
     const [hasChanges, setHasChanges] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
+    const [isDiscardOpen, setIsDiscardOpen] = useState(false);
     const [editedBlocks, setEditedBlocks] = useState<CycleBlock[]>(cycle.blocks);
     const [activeBlockId, setActiveBlockId] = useState<string | undefined>(
         cycle.blocks.find(b => !b.completed)?.id
@@ -44,6 +47,15 @@ export function CyclePanel({ cycle, onReconfigure, onSaveBlocks }: CyclePanelPro
     };
 
     const handleCancel = () => {
+        if (hasChanges) {
+            setIsDiscardOpen(true);
+            return;
+        }
+        handleDiscard();
+    };
+
+    const handleDiscard = () => {
+        setIsDiscardOpen(false);
         setEditedBlocks(cycle.blocks);
         setIsEditing(false);
         setHasChanges(false);
@@ -72,9 +84,10 @@ export function CyclePanel({ cycle, onReconfigure, onSaveBlocks }: CyclePanelPro
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <Text variant="cardTitle">
-                    Blocos de estudo ({remainingTime} restantes)
-                </Text>
+                <div className={styles.titleGroup}>
+                    <Text variant="cardTitle">Blocos de estudo</Text>
+                    <span className={styles.subtitle}>{remainingTime} restantes</span>
+                </div>
                 <div className={styles.actions}>
                     {isEditing ? (
                         <>
@@ -95,12 +108,17 @@ export function CyclePanel({ cycle, onReconfigure, onSaveBlocks }: CyclePanelPro
                             />
                         </>
                     ) : (
-                        <Button
-                            variant="ghost"
-                            icon={<span className="material-icons-outlined">tune</span>}
-                            onClick={handleEdit}
-                            aria-label="Editar blocos"
-                        />
+                        <Coachmark
+                            id="cycle-edit-blocks"
+                            message="Você pode reordenar os blocos, adicionar novos e ajustar o tempo de cada um por aqui."
+                        >
+                            <Button
+                                variant="ghost"
+                                icon={<span className="material-icons-outlined">tune</span>}
+                                onClick={handleEdit}
+                                aria-label="Editar blocos"
+                            />
+                        </Coachmark>
                     )}
                 </div>
             </div>
@@ -117,6 +135,12 @@ export function CyclePanel({ cycle, onReconfigure, onSaveBlocks }: CyclePanelPro
                     onBlockSelect={setActiveBlockId}
                 />
             )}
+
+            <DiscardChangesModal
+                isOpen={isDiscardOpen}
+                onKeepEditing={() => setIsDiscardOpen(false)}
+                onDiscard={handleDiscard}
+            />
         </div>
     );
 }
