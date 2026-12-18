@@ -79,6 +79,7 @@ export function ContentItem({
     const [reviewDuration, setReviewDuration] = useState('');
 
     const menuButtonRef = useRef<HTMLButtonElement>(null);
+    const menuDropdownRef = useRef<HTMLDivElement>(null);
     const [menuPosition, setMenuPosition] = useState<{ top: number; left: number } | null>(null);
 
     useEffect(() => {
@@ -89,7 +90,7 @@ export function ContentItem({
             if (!rect) return;
             setMenuPosition({
                 top: rect.bottom + window.scrollY + 4,
-                left: rect.right + window.scrollX - 200
+                left: Math.max(8, rect.right + window.scrollX - 200)
             });
         };
 
@@ -98,9 +99,10 @@ export function ContentItem({
         window.addEventListener('resize', updatePosition);
 
         const handleClickOutside = (e: MouseEvent) => {
-            if (menuButtonRef.current && !menuButtonRef.current.contains(e.target as Node)) {
-                setShowMenu(false);
-            }
+            const target = e.target as Node;
+            if (menuButtonRef.current?.contains(target)) return;
+            if (menuDropdownRef.current?.contains(target)) return;
+            setShowMenu(false);
         };
         document.addEventListener('mousedown', handleClickOutside);
 
@@ -274,6 +276,7 @@ export function ContentItem({
 
                             {showMenu && menuPosition && createPortal(
                                 <div
+                                    ref={menuDropdownRef}
                                     className={styles.menuDropdown}
                                     style={{ position: 'absolute', top: menuPosition.top, left: menuPosition.left }}
                                 >
@@ -387,4 +390,4 @@ export function ContentItem({
             )}
         </div>
     );
-}
+}

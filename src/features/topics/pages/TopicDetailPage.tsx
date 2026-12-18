@@ -6,6 +6,7 @@ import { Input } from '@/shared/components/ui/Form/Input';
 import { Select } from '@/shared/components/ui/Form/Select';
 import { EditableTitle } from '@/shared/components/ui/EditableTitle/EditableTitle';
 import { EditableMetadata } from '@/shared/components/ui/EditableMetadata/EditableMetadata';
+import { useMediaQuery } from '@/shared/hooks/useMediaQuery';
 import { useTopics } from '../hooks/useTopics';
 import { useCycle } from '@/features/cycle/hooks/useCycle';
 import { studyTimerService } from '@/features/study/services/studyTimerService';
@@ -25,6 +26,7 @@ const importanceOptions = [
 export function TopicDetailPage() {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
+    const isMobile = useMediaQuery('(max-width: 768px)');
     const { topics, loading, updateTopic, updateLastAccessed, deleteTopic } = useTopics();
     const { currentCycle, decrementBlockMinutes, completeBlock } = useCycle();
     const topic = topics.find(t => t.id === id);
@@ -415,7 +417,7 @@ export function TopicDetailPage() {
                         <div className={styles.progressStats}>
                             <div className={styles.statItem}>
                                 <div className={styles.statValueWrapper}>
-                                    <span className="material-icons" style={{ fontSize: '14px', color: '#9CA3AF' }}>event</span>
+                                    <span className={`material-icons ${styles.statIcon}`}>event</span>
                                     <Text variant="caption" className={styles.statLabel}>
                                         último acesso
                                     </Text>
@@ -427,7 +429,7 @@ export function TopicDetailPage() {
 
                             <div className={styles.statItem}>
                                 <div className={styles.statValueWrapper}>
-                                    <span className="material-icons" style={{ fontSize: '14px', color: '#9CA3AF' }}>schedule</span>
+                                    <span className={`material-icons ${styles.statIcon}`}>schedule</span>
                                     <Text variant="caption" className={styles.statLabel}>
                                         horas totais
                                     </Text>
@@ -475,8 +477,9 @@ export function TopicDetailPage() {
                             variant="primary"
                             icon={<span className="material-icons">add</span>}
                             onClick={() => setShowAddContent(!showAddContent)}
+                            aria-label={showAddContent ? 'Cancelar' : 'Adicionar conteúdo'}
                         >
-                            {showAddContent ? 'Cancelar' : 'Conteúdo'}
+                            {isMobile ? undefined : (showAddContent ? 'Cancelar' : 'Conteúdo')}
                         </Button>
                     </div>
 
@@ -507,6 +510,7 @@ export function TopicDetailPage() {
                                     icon={<span className="material-icons">add</span>}
                                     onClick={handleAddContent}
                                     disabled={!newContentTitle.trim()}
+                                    aria-label="Adicionar"
                                 />
                             </div>
                         </div>
@@ -543,4 +547,4 @@ export function TopicDetailPage() {
             />
         </div>
     );
-}
+}

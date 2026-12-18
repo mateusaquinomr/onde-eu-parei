@@ -9,7 +9,7 @@
 
 .topicCard:hover {
     border-color: var(--color-primary);
-    background: var(--color-primary-subtle);
+    background: var(--surface-panel);
     box-shadow: var(--surface-shadow-1);
 }
 
@@ -55,10 +55,16 @@
     font-size: 0.9375rem;
     color: var(--text-body-secondary);
     cursor: pointer;
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
     gap: 0.5rem;
-    flex-wrap: wrap;
+}
+
+.topicNameText {
+    min-width: 0;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
 .topicName:hover {
@@ -73,6 +79,12 @@
     padding: 0.125rem 0.375rem;
     border-radius: 35px;
     white-space: nowrap;
+}
+
+.namePlaceholder {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-muted);
 }
 
 .topicNameInput {
@@ -115,7 +127,7 @@
     padding: 0.5rem 0.5rem;
     border-radius: 35px;
     transition: background-color 0.2s;
-    color: var(--feedback-error-text);
+    color: var(--text-muted);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -123,7 +135,8 @@
 }
 
 .deleteTopicBtn:hover {
-    color: var(--color-error-hover);
+    color: var(--color-primary);
+    background-color: var(--surface-button-secondary);
 }
 
 .topicContents {
@@ -254,8 +267,13 @@
 }
 
 .editIcon {
+    display: inline-block;
+    vertical-align: middle;
+    white-space: nowrap;
+    pointer-events: none;
     font-family: 'Material Icons';
     font-size: 14px;
+    line-height: 1;
     color: var(--text-muted);
     margin-left: 8px;
     opacity: 0;
@@ -264,43 +282,54 @@
 
 .topicName:hover .editIcon {
     opacity: 1;
+    color: var(--color-primary);
 }
 
-.expandButton .material-icons {
+@media (hover: none) {
+    .editIcon {
+        opacity: 1;
+    }
+}
+
+
+.expandButton :global(.material-icons) {
     font-size: 20px;
 }
 
-.deleteTopicBtn .material-icons {
+.deleteTopicBtn :global(.material-icons) {
     font-size: 20px;
 }
 
-.addContentBtn .material-icons {
+.addContentBtn :global(.material-icons) {
     font-size: 18px;
 }
 
-.addContentConfirm .material-icons,
-.addContentCancel .material-icons {
+.addContentConfirm :global(.material-icons),
+.addContentCancel :global(.material-icons) {
     font-size: 18px;
 }
 
-.contentsTitle .material-icons {
+.contentsTitle :global(.material-icons) {
     font-size: 16px;
     vertical-align: middle;
 }
 
+
 @media (max-width: 768px) {
     .topicHeader {
-        grid-template-columns: auto 1fr;
+        grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr) 36px;
         grid-template-areas:
-            "expand info"
-            "caderno difficulty"
-            "delete delete";
+            "expand info info delete"
+            "caderno caderno difficulty difficulty";
         gap: 0.5rem;
+        padding: 0.75rem;
     }
 
     .expandButton {
         grid-area: expand;
         justify-self: start;
+        width: 28px;
+        height: 28px;
     }
 
     .topicInfo {
@@ -319,20 +348,30 @@
 
     .deleteTopicBtn {
         grid-area: delete;
-        justify-self: flex-end;
+        justify-self: end;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+    }
+
+    .topicContents {
+        padding: 0.75rem;
     }
 
     .addContentForm {
         flex-wrap: wrap;
+        padding: 0.5rem;
     }
 
     .addContentInput {
         width: 100%;
         flex: none;
+        box-sizing: border-box;
     }
 
     .addContentSelect {
         flex: 1;
-        min-width: auto;
+        min-width: 0;
+        width: auto;
     }
 }

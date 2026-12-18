@@ -2,24 +2,30 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/shared/components/ui/Button/Button';
 import { Input } from '@/shared/components/ui/Form/Input';
 import { useEditais } from '../../hooks/useEditais';
-import type { Edital } from '../../types/edital.types';
+import { parseDateInputAsUTC } from '../../utils/parseDateInputAsUTC';
+import type { Edital, EditalDraft } from '../../types/edital.types';
 import styles from './NewEditalModal.module.css';
 
 interface NewEditalModalProps {
     isOpen: boolean;
     onClose: () => void;
     onImportClick: () => void;
+    onManualContinue: (draft: EditalDraft) => void;
     onEditalCreated?: () => void;
     editalParaEditar?: Edital | null;
+    initialDraft?: EditalDraft | null;
 }
 
-function parseDateInputAsUTC(dateString: string): Date {
-    const [year, month, day] = dateString.split('-').map(Number);
-    return new Date(Date.UTC(year, month - 1, day));
-}
-
-export function NewEditalModal({ isOpen, onClose, onImportClick, onEditalCreated, editalParaEditar }: NewEditalModalProps) {
-    const { createEdital, updateEdital, editais } = useEditais();
+export function NewEditalModal({
+    isOpen,
+    onClose,
+    onImportClick,
+    onManualContinue,
+    onEditalCreated,
+    editalParaEditar,
+    initialDraft
+}: NewEditalModalProps) {
+    const { updateEdital, editais } = useEditais();
     const [showManualForm, setShowManualForm] = useState(false);
     const [nome, setNome] = useState('');
     const [banca, setBanca] = useState('');
@@ -29,6 +35,8 @@ export function NewEditalModal({ isOpen, onClose, onImportClick, onEditalCreated
     const isEditMode = !!editalParaEditar;
 
     useEffect(() => {
+        if (!isOpen) return;
+
         if (editalParaEditar) {
             setNome(editalParaEditar.nome);
             setBanca(editalParaEditar.banca);
@@ -38,6 +46,12 @@ export function NewEditalModal({ isOpen, onClose, onImportClick, onEditalCreated
             setDataProva(dataFormatada);
             setLocal(editalParaEditar.local);
             setShowManualForm(true);
+        } else if (initialDraft) {
+            setNome(initialDraft.nome);
+            setBanca(initialDraft.banca);
+            setDataProva(initialDraft.dataProva);
+            setLocal(initialDraft.local);
+            setShowManualForm(true);
         } else {
             setNome('');
             setBanca('');
@@ -45,7 +59,7 @@ export function NewEditalModal({ isOpen, onClose, onImportClick, onEditalCreated
             setLocal('');
             setShowManualForm(false);
         }
-    }, [editalParaEditar]);
+    }, [isOpen, editalParaEditar, initialDraft]);
 
     if (!isOpen) return null;
 
@@ -62,21 +76,22 @@ export function NewEditalModal({ isOpen, onClose, onImportClick, onEditalCreated
             return;
         }
 
-        if (isEditMode && editalParaEditar) {
-            await updateEdital(editalParaEditar.id, {
+        if (!isEditMode || !editalParaEditar) {
+            onManualContinue({
                 nome: nome.trim(),
                 banca: banca.trim(),
-                dataProva: parseDateInputAsUTC(dataProva),
+                dataProva,
                 local: local.trim()
             });
-        } else {
-            await createEdital({
-                nome: nome.trim(),
-                banca: banca.trim(),
-                dataProva: parseDateInputAsUTC(dataProva),
-                local: local.trim()
-            });
+            return;
         }
+
+        await updateEdital(editalParaEditar.id, {
+            nome: nome.trim(),
+            banca: banca.trim(),
+            dataProva: parseDateInputAsUTC(dataProva),
+            local: local.trim()
+        });
 
         setNome('');
         setBanca('');
@@ -154,7 +169,7 @@ export function NewEditalModal({ isOpen, onClose, onImportClick, onEditalCreated
                                 disabled={!nome.trim() || !banca.trim() || !dataProva || !local.trim()}
                             >
                                 {/* <span className="material-icons">check</span> */}
-                                {isEditMode ? 'Salvar alterações' : 'Criar edital'}
+                                {isEditMode ? 'Salvar alterações' : 'Continuar'}
                             </Button>
                         </div>
                     </form>
@@ -207,4 +222,4 @@ export function NewEditalModal({ isOpen, onClose, onImportClick, onEditalCreated
             </div>
         </div>
     );
-}
+}

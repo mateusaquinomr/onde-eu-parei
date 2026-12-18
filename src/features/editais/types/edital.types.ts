@@ -27,3 +27,10 @@ export interface UpdateEditalDTO {
     archived?: boolean;
     archivedAt?: Date | string | null;
 }
+
+export interface EditalDraft {
+    nome: string;
+    banca: string;
+    dataProva: string;
+    local: string;
+}

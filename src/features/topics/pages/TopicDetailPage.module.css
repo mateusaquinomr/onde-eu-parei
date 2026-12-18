@@ -1,6 +1,5 @@
 .container {
-    padding: 0px;
-    padding-left: 24px;
+    padding: 0;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -36,10 +35,14 @@
 
 .twoColumnLayout {
     display: grid;
-    grid-template-columns: 300px 1fr;
+    grid-template-columns: 300px minmax(0, 1fr);
     gap: 24px;
     flex: 1;
     min-height: 0;
+}
+
+.twoColumnLayout>* {
+    min-width: 0;
 }
 
 .leftColumn {
@@ -131,16 +134,16 @@
 
 .tag {
     padding: 4px 10px;
-    background: var(--surface-muted);
+    background: var(--color-primary);
     border-radius: 16px;
     font-size: 12px;
     color: var(--text-body);
     transition: all 0.2s;
 }
 
-.tag:hover {
+/* .tag:hover {
     background: var(--surface-border-muted);
-}
+} */
 
 .rightColumn {
     background: var(--surface-card);
@@ -194,7 +197,7 @@
     width: 100% !important;
 }
 
-.addContentRow button {
+.addContentRow>button {
     flex-shrink: 0 !important;
     width: 40px;
     height: 40px;
@@ -217,6 +220,11 @@
     gap: 16px;
 }
 
+.statIcon {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
 .statValueWrapper {
     display: flex;
     align-items: center;
@@ -228,8 +236,9 @@
 }
 
 .menuButton {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -246,7 +255,7 @@
     color: var(--color-primary);
 }
 
-.menuButton .material-icons {
+.menuButton :global(.material-icons) {
     font-size: 24px;
 }
 
@@ -282,7 +291,7 @@
     background-color: var(--surface-dropdown-hover);
 }
 
-.menuItem .material-icons {
+.menuItem :global(.material-icons) {
     font-size: 18px;
 }
 
@@ -294,43 +303,76 @@
     background-color: var(--feedback-error-bg);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
     .twoColumnLayout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
     }
 
-    .container {
-        padding: 16px;
-    }
-
-    .addContentRow {
-        flex-direction: column !important;
+    .leftColumn {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: stretch;
     }
 
-    .flex2,
+    .progressCard,
+    .metadataCard {
+        height: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        gap: 16px;
+    }
+
+    .rightColumn {
+        padding: 16px;
+    }
+
+    .progressCard {
+        padding: 20px 16px;
+    }
+
+    .metadataCard {
+        padding: 16px;
+    }
+
+    .addContent {
+        padding: 12px;
+    }
+
+    .addContentRow {
+        flex-wrap: wrap !important;
+        gap: 8px;
+    }
+
+    .flex2 {
+        flex: 1 1 100% !important;
+    }
+
     .flex1 {
-        width: 100%;
-        min-width: 100%;
+        flex: 1 1 0 !important;
+        min-width: 0;
     }
 
-    .addContentRow button {
-        width: 100%;
-    }
-
-    .progressStats {
-        flex-direction: column;
-        gap: 12px;
+    .addContentRow>button {
+        width: 36px;
+        height: 36px;
     }
 
     .statItem:first-child {
-        border-right: none;
-        padding-right: 0;
-        border-bottom: 1px solid var(--surface-border-muted);
-        padding-bottom: 12px;
+        padding-right: 8px;
     }
 
     .statItem:last-child {
-        padding-left: 0;
+        padding-left: 8px;
+    }
+}
+
+@media (max-width: 640px) {
+    .leftColumn {
+        grid-template-columns: minmax(0, 1fr);
     }
 }

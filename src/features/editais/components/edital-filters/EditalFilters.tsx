@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { Edital } from '../../types/edital.types';
 import styles from './EditalFilters.module.css';
 
@@ -14,6 +15,20 @@ interface EditalFiltersProps {
 }
 
 export function EditalFilters({ editais, topics, loading, activeFilter, onFilterChange }: EditalFiltersProps) {
+    const filtersRef = useRef<HTMLDivElement>(null);
+    const activeRef = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => {
+        const container = filtersRef.current;
+        const active = activeRef.current;
+        if (!container || !active) return;
+
+        container.scrollLeft = Math.max(
+            0,
+            active.offsetLeft - (container.clientWidth - active.clientWidth) / 2
+        );
+    }, [activeFilter, editais, loading]);
+
     const getTopicCount = (editalId: string) => {
         return topics.filter(t => t.editalId === editalId).length;
     };
@@ -27,9 +42,10 @@ export function EditalFilters({ editais, topics, loading, activeFilter, onFilter
     }
 
     return (
-        <div className={styles.filters}>
+        <div className={styles.filters} ref={filtersRef}>
             <button
                 key="todos"
+                ref={activeFilter === null ? activeRef : undefined}
                 className={`${styles.filterBtn} ${activeFilter === null ? styles.active : ''}`}
                 onClick={() => onFilterChange(null)}
             >
@@ -43,6 +59,7 @@ export function EditalFilters({ editais, topics, loading, activeFilter, onFilter
                 return (
                     <button
                         key={edital.id}
+                        ref={isActive ? activeRef : undefined}
                         className={`${styles.filterBtn} ${isActive ? styles.active : ''}`}
                         onClick={() => onFilterChange(edital.id)}
                     >

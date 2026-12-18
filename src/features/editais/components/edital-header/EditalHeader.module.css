@@ -14,10 +14,10 @@
 }
 
 .name {
-    font-size: 1.25rem;
+    font-size: var(--font-size-xl);
     font-weight: 600;
     margin: 0 0 0.75rem 0;
-    color: var(--text-heading);
+    color: var(--color-primary);
 }
 
 .metadata {
@@ -30,7 +30,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--font-size-sm);
     color: var(--text-body-secondary);
 }
 
