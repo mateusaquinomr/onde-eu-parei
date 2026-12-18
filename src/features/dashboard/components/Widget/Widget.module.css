@@ -15,7 +15,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 1rem 0.1rem 1rem;
+    padding: 1rem 1rem 1.1rem 1rem;
+}
+
+.widget .widgetContentNoHeader {
+    padding-top: 1rem;
 }
 
 .widget.default {
@@ -62,7 +66,7 @@
 }
 
 .widgetTitle {
-    font-size: 0.875rem;
+    font-size: var(--font-size-lg);
     font-weight: 600;
     color: var(--text-heading-card);
     letter-spacing: 0.5px;
@@ -71,6 +75,7 @@
 
 .widgetAction {
     flex-shrink: 0;
+    margin-left: auto;
 }
 
 .widgetContent {
