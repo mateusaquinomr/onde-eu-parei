@@ -10,13 +10,3 @@
 .toolsSection {
     padding: 0rem 0rem;
 }
-
-@media (max-width: 640px) {
-    .timerSection {
-        /* padding: 0.75rem; */
-    }
-
-    .toolsSection {
-        /* padding: 0.5rem 0.75rem 0.75rem; */
-    }
-}

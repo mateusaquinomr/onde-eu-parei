@@ -10,7 +10,7 @@ export const PublicLayout = () => {
             <main className={styles.main}>
                 <Outlet />
             </main>
-            <Footer />
+            {/* <Footer /> */}
         </div>
     );
 };

@@ -56,7 +56,7 @@
 
 .finishIconButton:hover {
     background: var(--surface-button-secondary-hover);
-    color: var(--color-primary-hover);
+    color: var(--color-primary);
 }
 
 .completedBadge {
@@ -175,7 +175,7 @@
 
 .resetIconButton:hover:not(:disabled) {
     background: var(--surface-button-secondary-hover);
-    color: var(--color-primary-hover);
+    color: var(--color-primary);
 }
 
 .controlIconButton.disabled,

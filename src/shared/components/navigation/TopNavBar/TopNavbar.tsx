@@ -4,6 +4,9 @@ import { Text } from '@/shared/components/ui/Text/Text';
 import { useUser } from '@/features/user/hooks/useUser';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import styles from './TopNavbar.module.css';
+import logoBranca from '@/assets/branding/logo-branca.svg';
+import logo from '@/assets/branding/logo.svg';
+import Logo from '@/assets/branding/logo.svg?react';
 
 export const TopNavbar = () => {
     const navigate = useNavigate();
@@ -57,6 +60,7 @@ export const TopNavbar = () => {
     return (
         <nav className={styles.topNavbar}>
             <div className={styles.logo}>
+                <Logo className={styles.logoImage} aria-label="OndeEuParei?" role="img" />
                 <div className={styles.logoPlaceholder}>OndeEuParei?</div>
             </div>
 

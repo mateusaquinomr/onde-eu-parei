@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/shared/components/ui/Button/Button';
 import { Text } from '@/shared/components/ui/Text/Text';
+import Logo from '@/assets/branding/logo.svg?react';
 import styles from './PublicHeader.module.css';
 
 export const PublicHeader = () => {
@@ -8,9 +9,9 @@ export const PublicHeader = () => {
         <header className={styles.header}>
             <div className={styles.container}>
                 <Link to="/" className={styles.logo}>
-                    <span className={styles.logoIcon}></span>
+                    <Logo className={styles.logoImage} aria-label="OndeEuParei?" role="img" />
                     <Text variant="cardTitle" className={styles.logoText}>
-                        OndeEuParei
+                        OndeEuParei?
                     </Text>
                 </Link>
 
