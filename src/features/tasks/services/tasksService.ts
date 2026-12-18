@@ -12,6 +12,18 @@ export const tasksService = {
         return response.data.map(adaptTask);
     },
 
+    async getRecent(days: number): Promise<Task[]> {
+        const response = await api.get('/tasks', { params: { recentDays: days } });
+        return response.data.map(adaptTask);
+    },
+
+    async getCompletedBefore(before: string, limit: number): Promise<Task[]> {
+        const response = await api.get('/tasks', {
+            params: { completed: true, before, limit },
+        });
+        return response.data.map(adaptTask);
+    },
+
     async create(data: CreateTaskDTO): Promise<Task> {
         const response = await api.post('/tasks', data);
         return adaptTask(response.data);

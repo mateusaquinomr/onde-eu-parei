@@ -29,10 +29,15 @@
     border-radius: 12px 12px 0 0;
 }
 
-.topRow {
+.topRow,
+.contentRow {
     display: flex;
     align-items: center;
     gap: 12px;
+}
+
+.contentRow {
+    padding: 12px;
 }
 
 .contentIndex {
@@ -44,6 +49,7 @@
 
 .titleWrapper {
     flex: 1;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -73,6 +79,10 @@
     gap: 12px;
 }
 
+.statsGroup:empty {
+    display: none;
+}
+
 .stat {
     display: flex;
     align-items: center;
@@ -81,7 +91,7 @@
     color: var(--text-body-secondary);
 }
 
-.stat .material-icons {
+.stat :global(.material-icons) {
     font-size: 12px;
     width: 12px;
     height: 12px;
@@ -103,19 +113,19 @@
     color: var(--text-body-secondary) !important;
 }
 
-.checkboxBtn .material-icons {
+.checkboxBtn :global(.material-icons) {
     font-size: 22px;
 }
 
 .checkboxBtn.completed {
-    color: var(--color-success-hover) !important;
+    color: var(--color-primary) !important;
 }
 
-.checkboxBtn:hover .material-icons {
+.checkboxBtn:hover :global(.material-icons) {
     color: var(--color-primary);
 }
 
-.checkboxBtn.completed:hover .material-icons {
+.checkboxBtn.completed:hover :global(.material-icons) {
     color: var(--color-success-hover) !important;
 }
 
@@ -140,7 +150,7 @@
     color: var(--color-primary);
 }
 
-.menuBtn .material-icons {
+.menuBtn :global(.material-icons) {
     font-size: 20px;
 }
 
@@ -173,7 +183,7 @@
     background: var(--surface-dropdown-hover);
 }
 
-.menuItem .material-icons {
+.menuItem :global(.material-icons) {
     font-size: 16px;
 }
 
@@ -187,6 +197,7 @@
 
 .contentEditFields {
     flex: 1;
+    min-width: 0;
     display: flex;
     gap: 10px;
     align-items: center;
@@ -252,7 +263,7 @@
     margin: 0;
 }
 
-.blockHint .material-icons {
+.blockHint :global(.material-icons) {
     font-size: 14px;
     color: var(--color-primary);
 }
@@ -276,7 +287,7 @@
     margin-bottom: 4px;
 }
 
-.statCardHeader .material-icons {
+.statCardHeader :global(.material-icons) {
     font-size: 16px;
     color: var(--text-body-secondary) !important;
 }
@@ -338,7 +349,7 @@
     cursor: pointer;
 }
 
-.reviewCompleteButton .material-icons {
+.reviewCompleteButton :global(.material-icons) {
     font-size: 14px;
 }
 
@@ -360,7 +371,7 @@
     color: var(--text-body-secondary);
 }
 
-.dateRow .material-icons {
+.dateRow :global(.material-icons) {
     font-size: 14px;
     color: var(--text-muted);
 }
@@ -383,7 +394,7 @@
     display: none;
 }
 
-.historySummary .material-icons {
+.historySummary :global(.material-icons) {
     font-size: 14px;
 }
 
@@ -403,7 +414,7 @@
     color: var(--text-body-secondary);
 }
 
-.historyItem .material-icons {
+.historyItem :global(.material-icons) {
     font-size: 12px;
 }
 
@@ -438,6 +449,32 @@
     .statsGroup {
         display: none;
     }
+
+    .clickableContainer {
+        padding: 8px;
+    }
+
+    .topRow,
+    .contentRow {
+        gap: 8px;
+    }
+
+    .expandedContent {
+        padding: 0 12px 12px 12px;
+    }
+
+    .checkboxBtn {
+        padding: 7px;
+    }
+
+    .menuBtn {
+        padding: 8px;
+    }
+
+    .menuItem {
+        padding: 12px;
+        font-size: 14px;
+    }
 }
 
 @media (max-width: 640px) {
@@ -446,33 +483,51 @@
     }
 
     .titleWrapper {
-        flex-basis: calc(100% - 100px);
+        flex: 1 1 0;
+        min-width: 0;
         order: 3;
     }
 
     .contentIndex {
         order: 1;
+        min-width: 20px;
     }
 
     .actionsGroup {
-        order: 5;
+        order: 4;
         margin-left: auto;
+        gap: 0;
     }
 
     .statsGroup {
-        order: 4;
+        order: 5;
         width: 100%;
         margin-left: 40px;
-        margin-top: 4px;
         display: flex;
     }
 
+    .statsGroup:empty {
+        display: none;
+    }
+
+    .contentRow {
+        flex-wrap: wrap;
+    }
+
+    .contentActions {
+        order: 2;
+        margin-left: auto;
+    }
+
     .contentEditFields {
+        order: 3;
+        flex: 1 1 100%;
         flex-direction: column;
-        width: 100%;
+        align-items: stretch;
     }
 
     .editImportanceWrapper {
         width: 100%;
+        min-width: 0;
     }
 }

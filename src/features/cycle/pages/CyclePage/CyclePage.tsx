@@ -7,6 +7,7 @@ import { CreateCycleModal } from '../../components/CreateCycleModal/CreateCycleM
 import { ProgressCard } from '../../components/ProgressCard/ProgressCard';
 import { ConfigCard } from '../../components/ConfigCard/ConfigCard';
 import { CyclePanel } from '../../components/CyclePanel/CyclePanel';
+import { StudyModeMenu } from '../../../planner/components/StudyModeMenu/StudyModeMenu';
 import styles from './CyclePage.module.css';
 
 export function CyclePage() {
@@ -62,6 +63,7 @@ export function CyclePage() {
                 <Text as="h1" variant="pageTitle">
                     Ciclo de Estudo
                 </Text>
+                <StudyModeMenu />
             </div>
 
             <div className={styles.twoColumnLayout}>
@@ -130,15 +132,15 @@ export function CyclePage() {
                             novo do zero e o progresso atual não poderá ser retomado.
                         </p>
                         <div className={styles.confirmButtons}>
-                            <Button variant="ghost" onClick={handleCancelDiscard}>
+                            <Button variant="primary" onClick={handleCancelDiscard}>
                                 Cancelar
                             </Button>
-                            <button
+                            <Button variant="ghost"
                                 className={styles.confirmDangerButton}
                                 onClick={handleConfirmDiscard}
                             >
-                                Descartar e começar do zero
-                            </button>
+                                Descartar e recomeçar
+                            </Button>
                         </div>
                     </div>
                 </div>

@@ -1,5 +1,7 @@
 import api from '@/shared/services/api/api';
-import type { User, UpdateUserData } from '../types/user.types';
+import type { User, UpdateUserData, OnboardingState, OnboardingChanges } from '../types/user.types';
+
+const EMPTY_ONBOARDING: OnboardingState = { completedAt: null, dismissedAt: null };
 
 export const userService = {
 
@@ -19,5 +21,15 @@ export const userService = {
         }
 
         return response.data;
+    },
+
+    getOnboarding: async (): Promise<OnboardingState> => {
+        const response = await api.get('/users/profile');
+        return response.data.onboarding ?? EMPTY_ONBOARDING;
+    },
+
+    updateOnboarding: async (changes: OnboardingChanges): Promise<OnboardingState> => {
+        const response = await api.put('/users/profile', { onboarding: changes });
+        return response.data.onboarding ?? EMPTY_ONBOARDING;
     },
 };

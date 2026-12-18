@@ -74,6 +74,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         setState(prev => ({
             ...prev,
             user: updatedUser,
+            isAuthenticated: true,
+            isLoading: false,
+            error: null,
         }));
         localStorage.setItem('user', JSON.stringify(updatedUser));
     };

@@ -53,3 +53,28 @@
     background: rgba(255, 255, 255, 0.2);
     color: var(--text-inverse);
 }
+
+@media (max-width: 768px) {
+    .filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-left: -0.75rem;
+        margin-right: -0.75rem;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        -webkit-overflow-scrolling: touch;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 0.75rem, #000 calc(100% - 1.25rem), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 0.75rem, #000 calc(100% - 1.25rem), transparent 100%);
+    }
+
+    .filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filterBtn {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+}

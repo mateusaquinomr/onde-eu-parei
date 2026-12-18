@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Text } from '@/shared/components/ui/Text/Text';
 import { Button } from '@/shared/components/ui/Button/Button';
 import { Select } from '@/shared/components/ui/Form/Select';
+import { useMediaQuery } from '@/shared/hooks/useMediaQuery';
 import type { CycleBlock } from '../../types/cycle.types';
 import styles from './BlocksEditView.module.css';
 
@@ -14,6 +15,7 @@ interface BlocksEditViewProps {
 export function BlocksEditView({ blocks, onChange }: BlocksEditViewProps) {
     const [selectedTopic, setSelectedTopic] = useState('');
     const [localBlocks, setLocalBlocks] = useState(blocks);
+    const isMobile = useMediaQuery('(max-width: 768px)');
     const dragIndexRef = useRef<number | null>(null);
     const [draggingIndex, setDraggingIndex] = useState<number | null>(null);
 
@@ -109,10 +111,12 @@ export function BlocksEditView({ blocks, onChange }: BlocksEditViewProps) {
                     />
                     <Button
                         variant="primary"
+                        icon={<span className="material-icons">add</span>}
                         onClick={handleAddBlock}
                         disabled={!selectedTopic}
+                        aria-label="Adicionar bloco"
                     >
-                        Adicionar
+                        {isMobile ? undefined : 'Adicionar'}
                     </Button>
                 </div>
             </div>

@@ -65,6 +65,7 @@ export function RegisterForm() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="E-mail"
                     disabled={isLoading}
+                    className={styles.inputAuth}
                 />
                 {errors.email && (
                     <Text variant="helper" className={styles.errorText}>
@@ -80,6 +81,7 @@ export function RegisterForm() {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Senha"
                     disabled={isLoading}
+                    className={styles.inputAuth}
                 />
                 {errors.password && (
                     <Text variant="helper" className={styles.errorText}>
@@ -95,6 +97,7 @@ export function RegisterForm() {
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Confirmar senha"
                     disabled={isLoading}
+                    className={styles.inputAuth}
                 />
                 {errors.confirmPassword && (
                     <Text variant="helper" className={styles.errorText}>

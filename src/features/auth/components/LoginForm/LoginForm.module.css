@@ -12,6 +12,10 @@
 
 .errorText {
     color: var(--text-error);
+    background-color: var(--color-red-400);
+    padding: 0.1rem 0.5rem;
+    border-radius: 15px;
+    width: fit-content;
     font-size: 0.75rem;
     margin-top: 0.25rem;
 }
@@ -20,4 +24,13 @@
     display: flex;
     justify-content: center;
     width: 100%;
+}
+
+.inputAuth {
+    background-color: var(--surface-card);
+    color: #fff;
+}
+
+.inputAuth::placeholder {
+    color: var(--color-gray-200);
 }

@@ -18,6 +18,7 @@
 
 .addBlock> :first-child {
     flex: 1;
+    min-width: 0;
 }
 
 .topicSummary {
@@ -31,19 +32,16 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     padding: 6px 0;
     border-bottom: 1px dashed var(--surface-border-muted);
-}
-
-.topicName {
-    font-size: 13px;
-    color: var(--text-body-secondary);
 }
 
 .topicMinutes {
     font-size: 13px;
     font-weight: 600;
     color: var(--color-primary);
+    flex-shrink: 0;
 }
 
 .blocks {
@@ -96,12 +94,15 @@
 
 .topicName {
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-size: 13px;
     color: var(--text-body-secondary);
 }
 
 .minutesInput {
     width: 56px;
+    flex-shrink: 0;
     font-size: 13px;
     font-weight: 600;
     color: var(--color-primary);
@@ -143,4 +144,33 @@
 .blocks::-webkit-scrollbar-thumb {
     background: var(--surface-border);
     border-radius: 2px;
+}
+
+@media (max-width: 640px) {
+    .addBlock {
+        gap: 8px;
+    }
+
+    .block {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .position {
+        min-width: 28px;
+    }
+
+    .minutesInput {
+        width: 52px;
+    }
+
+    .minutesLabel {
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .minutesLabel {
+        display: none;
+    }
 }

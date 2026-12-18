@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Topic } from '@/features/topics/types/topic.types';
+import { Widget } from '@/features/dashboard/components/Widget/Widget';
 import { useDueReviews, useAllScheduledReviews, useCompletedReviews } from '../../hooks/useReviews';
 import { REVIEW_INTERVALS_DAYS } from '../../types/review.types';
 import styles from './ReviewWidget.module.css';
@@ -7,11 +8,12 @@ import styles from './ReviewWidget.module.css';
 interface ReviewWidgetProps {
     topics: Topic[];
     onCompleteReview: (topicId: string, contentId: string) => void;
+    onUndoReview: (topicId: string, contentId: string) => void;
 }
 
 type ReviewTab = 'todos' | 'hoje' | 'feitos';
 
-export function ReviewWidget({ topics, onCompleteReview }: ReviewWidgetProps) {
+export function ReviewWidget({ topics, onCompleteReview, onUndoReview }: ReviewWidgetProps) {
     const [activeTab, setActiveTab] = useState<ReviewTab>('hoje');
 
     const dueReviews = useDueReviews(topics);
@@ -26,14 +28,13 @@ export function ReviewWidget({ topics, onCompleteReview }: ReviewWidgetProps) {
             ? 'Nenhuma revisão agendada'
             : 'Nenhuma revisão pendente hoje';
 
+    const countBadge = dueReviews.length > 0
+        ? <span className={styles.countBadge}>{dueReviews.length}</span>
+        : undefined;
+
     return (
-        <div className={styles.container}>
-            <div className={styles.header}>
-                <h3 className={styles.title}>Revisões</h3>
-                {dueReviews.length > 0 && (
-                    <span className={styles.countBadge}>{dueReviews.length}</span>
-                )}
-            </div>
+        <Widget title="Revisões" headerAction={countBadge}>
+            <div className={styles.container}>
 
             <div className={styles.tabs}>
                 <button
@@ -83,7 +84,15 @@ export function ReviewWidget({ topics, onCompleteReview }: ReviewWidgetProps) {
                                 </span>
                             </div>
 
-                            {activeTab !== 'feitos' && (
+                            {activeTab === 'feitos' ? (
+                                <button
+                                    className={styles.undoButton}
+                                    onClick={() => onUndoReview(item.topicId, item.contentId)}
+                                    title="Desfazer última revisão"
+                                >
+                                    <span className="material-icons">undo</span>
+                                </button>
+                            ) : (
                                 <button
                                     className={styles.completeButton}
                                     onClick={() => onCompleteReview(item.topicId, item.contentId)}
@@ -96,6 +105,7 @@ export function ReviewWidget({ topics, onCompleteReview }: ReviewWidgetProps) {
                     ))}
                 </ul>
             )}
-        </div>
+            </div>
+        </Widget>
     );
 }

@@ -1,23 +1,33 @@
 .container {
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 4rem;
 }
 
 .hero {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
     text-align: center;
-    padding: 3rem 0;
+    padding: 1rem 0 0;
 }
 
 .heroContent {
-    max-width: 800px;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1600px;
     margin: 0 auto;
 }
 
 .badge {
     display: inline-block;
-    background: var(--color-primary-subtle);
-    color: var(--color-primary);
+    background: rgb(255 255 255 / 18%);
+    color: #fff;
     padding: 0.25rem 0.75rem;
     border-radius: 20px;
     font-size: 0.875rem;
@@ -25,40 +35,121 @@
 }
 
 .title {
-    font-size: 3rem;
+    font-size: 2.5rem;
     margin-bottom: 1.5rem;
-    line-height: 1.2;
-    color: var(--text-body-secondary);
+    line-height: 1;
+    color: #fff;
 }
 
 .highlight {
-    background: var(--color-primary);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
+    /* color: #f0d4ff; */
+    display: block;
 }
 
 .subtitle {
-    color: var(--text-body-secondary);
-    max-width: 600px;
-    margin: 0 auto 2rem;
+    color: rgb(255 255 255 / 88%);
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
     font-size: 1.125rem;
 }
 
 .buttons {
+    flex-shrink: 0;
     display: flex;
     gap: 1rem;
     justify-content: center;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    width: 80%;
+    margin: 0 auto;
     margin-top: 2rem;
+    /* background-color: black; */
+    justify-content: center;
+    /* flex-shrink: 0; */
+    /* display: grid;
+     */
+    /* grid-template-columns: repeat(4, 0.4fr); */
+    /* gap: 0.1rem; */
+    margin-bottom: 2.5rem;
+    /* text-align: left; */
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem;
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.247);
+    border-radius: 0.5rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.027);
+}
+
+
+.cardIcon {
+    align-self: flex-start;
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 0.25rem;
+    user-select: none;
+}
+
+.cardTitle {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.cardText {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: rgb(255 255 255 / 80%);
+}
+
+.bannerWrapper {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+}
+
+.banner {
+    flex-shrink: 0;
+    display: block;
+    width: 100%;
+    /* max-width: 1600px; */
+    height: auto;
+    border-radius: 12px 12px 0 0;
+}
+
+@media (max-width: 1024px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 768px) {
-    .container {
-        gap: 2rem;
+
+    .container,
+    .hero,
+    .heroContent {
+        min-height: auto;
     }
 
     .hero {
-        padding: 2rem 0;
+        padding: 1.5rem 0 0;
+        margin-top: 2rem;
     }
 
     .title {
@@ -72,15 +163,46 @@
     .buttons {
         flex-direction: column;
         align-items: center;
+        margin-bottom: 2rem;
     }
 
     .buttons button {
         width: 200px;
+    }
+
+    .cards {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+    }
+
+    .card {
+        padding: 1rem;
+        border-radius: 0.6rem;
+    }
+
+    .cardTitle {
+        font-size: 1rem;
+    }
+
+    .bannerWrapper {
+        display: none;
+    }
+
+    .banner {
+        width: 170%;
+        max-width: none;
+        border-radius: 12px 12px 0 0;
     }
 }
 
 @media (max-width: 480px) {
     .title {
         font-size: 1.5rem;
+    }
+
+    .subtitle {
+        font-size: 0.9375rem;
     }
 }

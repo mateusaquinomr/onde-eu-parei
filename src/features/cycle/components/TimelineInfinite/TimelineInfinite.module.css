@@ -12,7 +12,7 @@
     overflow-y: auto;
     overflow-x: hidden;
     scroll-behavior: smooth;
-    overscroll-behavior: contain;
+    overscroll-behavior: auto;
     position: relative;
     padding: 20px 0;
 }
@@ -110,7 +110,7 @@
 }
 
 .activeCard {
-    background: var(--surface-button-secondary-active);
+    background: var(--surface-card-background-active);
     border-color: var(--color-primary);
     border-width: 2px;
 }
@@ -202,7 +202,9 @@
     line-height: 1.4;
 }
 
-.activeCard .topicName {
+.activeCard .topicName,
+.activeCard .lastContentLabel,
+.activeCard .timeInfo span:first-child {
     color: var(--color-primary);
 }
 
@@ -284,4 +286,4 @@
     .card {
         padding: 10px 12px;
     }
-}
+}

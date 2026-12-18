@@ -1,5 +1,5 @@
 .container {
-    max-width: 800px;
+    width: 100%;
 }
 
 .header {
@@ -7,10 +7,13 @@
 }
 
 .card {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    box-sizing: border-box;
     background: var(--surface-card);
     border-radius: 24px;
     padding: 2rem;
-    margin-left: 15rem;
     box-shadow: var(--surface-shadow-1);
 }
 
@@ -86,6 +89,8 @@
 
 .infoValue {
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
     color: var(--text-body);
 }
 
@@ -118,12 +123,31 @@
 }
 
 @media (max-width: 640px) {
-    .container {
-        padding: 1rem;
+    .header {
+        margin-bottom: 1rem;
     }
 
     .card {
-        padding: 1.5rem;
+        padding: 1.25rem;
+        border-radius: 20px;
+    }
+
+    .avatarSection {
+        margin-bottom: 1.25rem;
+        padding-bottom: 1.25rem;
+    }
+
+    .avatar {
+        width: 88px;
+        height: 88px;
+    }
+
+    .avatarPlaceholder {
+        font-size: 2.25rem;
+    }
+
+    .form {
+        gap: 1.25rem;
     }
 
     .infoRow {
@@ -133,13 +157,19 @@
 
     .infoLabel {
         flex: auto;
+        margin-right: 0;
     }
 
     .buttonGroup {
-        flex-direction: column;
+        gap: 0.75rem;
     }
 
     .buttonGroup button {
-        width: 100%;
+        flex: 1;
+    }
+
+    .loading,
+    .emptyState {
+        min-height: 280px;
     }
 }

@@ -1,7 +1,7 @@
 .toggleContainer {
     position: relative;
     display: flex;
-    background: var(--surface-muted);
+    background: var(--surface-panel);
     border-radius: 40px;
     padding: 4px;
     margin-bottom: 2rem;
@@ -14,7 +14,7 @@
     background: transparent;
     font-size: 14px;
     font-weight: 500;
-    color: var(--text-body-secondary);
+    color: var(--text-color);
     cursor: pointer;
     border-radius: 36px;
     position: relative;
@@ -24,10 +24,11 @@
 
 .toggleButton.active {
     color: var(--color-primary);
+    background: var(--surface-button-secondary);
 }
 
 .toggleButton:hover:not(.toggleButton.active) {
-    background: var(--surface-button-secondary);
+    background: var(--surface-card);
     color: var(--color-primary);
 }
 
@@ -37,7 +38,7 @@
     bottom: 4px;
     left: 4px;
     width: calc(50% - 4px);
-    background: var(--surface-card);
+    background: var(--surface-button-secondary);
     border-radius: 36px;
     box-shadow: var(--surface-shadow-1);
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);

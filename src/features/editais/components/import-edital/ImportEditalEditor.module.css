@@ -1,0 +1,115 @@
+.topicsEditor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.editorHeader {
+    display: grid;
+    grid-template-columns: 24px 1fr 100px 100px 80px;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface-panel);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-body-secondary);
+    border-bottom: 1px solid var(--surface-border-muted);
+    margin-bottom: 0.5rem;
+}
+
+.headerTopic {
+    grid-column: 2 / 3;
+    padding-left: 0.5rem;
+}
+
+.headerCaderno {
+    grid-column: 3 / 4;
+    width: 100px;
+}
+
+.headerDifficulty {
+    grid-column: 4 / 5;
+    width: 100px;
+}
+
+.headerActions {
+    grid-column: 5 / 6;
+    width: 80px;
+    text-align: center;
+}
+
+.topicsList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.topicsList::-webkit-scrollbar {
+    width: 6px;
+}
+
+.topicsList::-webkit-scrollbar-track {
+    background: var(--surface-border-muted);
+    border-radius: 3px;
+}
+
+.topicsList::-webkit-scrollbar-thumb {
+    background: var(--surface-border);
+    border-radius: 3px;
+}
+
+.topicsList::-webkit-scrollbar-thumb:hover {
+    background: var(--surface-border-strong);
+}
+
+.addTopicBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.625rem;
+    background: none;
+    border: 1px dashed var(--surface-border-muted);
+    border-radius: 12px;
+    color: var(--color-primary);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.addTopicBtn:hover {
+    background: var(--color-primary-subtle);
+    border-color: var(--color-primary);
+}
+
+.addTopicBtn :global(.material-icons) {
+    font-size: 18px;
+}
+
+.emptyTopics {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-body-secondary);
+}
+
+@media (max-width: 768px) {
+    .editorHeader {
+        display: none;
+    }
+
+    .topicsList {
+        max-height: none;
+        overflow: visible;
+        padding-right: 0;
+    }
+
+    .emptyTopics {
+        padding: 2rem 1rem;
+    }
+}

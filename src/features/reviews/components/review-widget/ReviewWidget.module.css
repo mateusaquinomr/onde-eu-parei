@@ -4,20 +4,6 @@
     gap: 12px;
 }
 
-.header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.title {
-    font-size: var(--font-size-lg);
-    font-weight: 600;
-    color: var(--text-heading);
-    letter-spacing: 0.5px;
-    margin: 0;
-}
-
 .countBadge {
     background: var(--color-primary);
     color: var(--text-inverse);
@@ -177,6 +163,31 @@
 
 .completeButton:hover :global(.material-icons) {
     opacity: 1;
+}
+
+.undoButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--text-body-secondary);
+    background: transparent;
+    color: var(--text-body-secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.undoButton :global(.material-icons) {
+    font-size: 16px;
+}
+
+.undoButton:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background: var(--surface-button-secondary);
 }
 
 .list::-webkit-scrollbar {

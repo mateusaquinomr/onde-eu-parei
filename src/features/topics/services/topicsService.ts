@@ -1,5 +1,6 @@
 import api from '@/shared/services/api/api';
 import type { Topic, CreateTopicDTO, Content } from '../types/topic.types';
+import { getLocalDateKey, notifyStudyDayUpdated } from '@/shared/utils/studyDay';
 
 const adaptTopic = (backendTopic: any): Topic => {
     return {
@@ -47,7 +48,8 @@ export const topicsService = {
     },
 
     async update(id: string, data: Partial<Topic>): Promise<Topic> {
-        const response = await api.put(`/topics/${id}`, data);
+        const response = await api.put(`/topics/${id}`, { ...data, studyDate: getLocalDateKey() });
+        notifyStudyDayUpdated();
         return adaptTopic(response.data);
     },
 
@@ -61,7 +63,11 @@ export const topicsService = {
     },
 
     async addStudyMinutes(id: string, minutes: number): Promise<Topic> {
-        const response = await api.post(`/topics/${id}/study-minutes`, { minutes });
+        const response = await api.post(`/topics/${id}/study-minutes`, {
+            minutes,
+            studyDate: getLocalDateKey(),
+        });
+        notifyStudyDayUpdated();
         return adaptTopic(response.data);
     },
 
@@ -81,7 +87,10 @@ export const topicsService = {
     },
 
     async markContentAsCompleted(topicId: string, contentId: string): Promise<Topic> {
-        const response = await api.put(`/topics/${topicId}/contents/${contentId}/complete`);
+        const response = await api.put(`/topics/${topicId}/contents/${contentId}/complete`, {
+            studyDate: getLocalDateKey(),
+        });
+        notifyStudyDayUpdated();
         return adaptTopic(response.data);
     },
 
@@ -121,4 +130,4 @@ export const topicsService = {
             lastAccessed: new Date()
         });
     }
-};
+};

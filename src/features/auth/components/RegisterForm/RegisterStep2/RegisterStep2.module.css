@@ -1,5 +1,6 @@
 .container {
-    min-height: 100vh;
+    /* min-height: 100vh; */
+    flex: 1 0 auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -36,7 +37,7 @@
 }
 
 .subtitle {
-    color: var(--text-body-secondary);
+    color: #fff;
 }
 
 .form {
@@ -52,12 +53,16 @@
 }
 
 .helper {
-    color: var(--text-muted);
+    color: var(--text-error);
     font-size: 0.75rem;
 }
 
 .errorText {
-    color: var(--feedback-error-text);
+    color: var(--text-error);
+    background-color: var(--color-red-400);
+    padding: 0.1rem 0.5rem;
+    border-radius: 15px;
+    width: fit-content;
     font-size: 0.75rem;
     margin-top: 0.25rem;
 }
@@ -87,17 +92,30 @@
     color: var(--text-muted);
 }
 
+.labelAuth {
+    color: #fff;
+}
+
+.inputAuth {
+    background-color: var(--surface-card);
+    color: #fff;
+}
+
+.inputAuth::placeholder {
+    color: var(--color-gray-200);
+}
+
 @media (max-width: 640px) {
+    .container {
+        padding: 0.5rem 0 1.5rem;
+    }
+
     .card {
         padding: 1.5rem;
     }
 
     .title {
         font-size: 1.5rem;
-    }
-
-    .buttonGroup {
-        flex-direction: column;
     }
 
     .buttonGroup button {
