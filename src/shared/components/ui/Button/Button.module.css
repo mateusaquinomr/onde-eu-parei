@@ -67,10 +67,22 @@
 .icon {
     display: flex;
     align-items: center;
+    justify-content: center;
 }
 
 .iconOnly {
     min-width: 0 !important;
-    width: 2.5rem !important;
-    height: 2.5rem !important;
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+}
+
+.iconOnly .icon :global(.material-icons) {
+    font-size: 20px;
+}
+
+.iconOnly .icon svg {
+    width: 20px;
+    height: 20px;
 }

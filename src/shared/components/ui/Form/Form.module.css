@@ -4,7 +4,7 @@ input {
     padding: var(--spacing-10-df);
     background-color: var(--input-bg);
     border: 1px solid var(--input-border);
-    padding-left: 0.5rem !important;
+    /* padding-left: 0.5rem !important; */
     color: var(--input-text);
 }
 
@@ -36,8 +36,8 @@ input:disabled {
 
 .textarea:focus {
     outline: none;
-    border-color: var(--input-border-focus);
-    box-shadow: 0 0 0 3px var(--color-primary-subtle);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
 }
 
 .textarea:disabled {
@@ -58,8 +58,8 @@ input:disabled {
 
 .select:focus {
     outline: none;
-    /* border-color: var(--input-border-focus); */
-    box-shadow: 0 0 0 3px var(--color-primary-subtle);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
 }
 
 .select:disabled {
