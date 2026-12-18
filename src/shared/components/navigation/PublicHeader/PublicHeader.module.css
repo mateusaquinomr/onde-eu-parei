@@ -43,9 +43,43 @@
     gap: 0.75rem;
 }
 
-.actions .loginButton {
-    color: red !important;
+
+.login,
+.register {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-5-df);
+    padding: var(--spacing-10-sm);
+    line-height: 1;
+    border-radius: var(--radius-full);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-colors);
+    min-width: 4rem;
+    max-width: 12rem;
+    border: 1px solid rgb(255 255 255 / 12%);
+    /* background-color: var(--surface-button-primary); */
+    color: var(--color-inverse);
 }
+
+.login {
+    background: rgb(255 255 255 / 12%);
+}
+
+.register {
+    border: 1px solid rgb(255 255 255 / 12%);
+
+}
+
+.login:hover:not(:disabled),
+.register:hover:not(:disabled) {
+    background-color: rgb(255 255 255 / 12%);
+    /* background-color: var(--surface-button-secondary-hover); */
+    /* border: none; */
+}
+
+
 
 @media (max-width: 768px) {
     .container {

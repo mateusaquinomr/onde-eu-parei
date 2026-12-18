@@ -35,7 +35,7 @@
 }
 
 .title {
-    font-size: 3rem;
+    font-size: 2.5rem;
     margin-bottom: 1.5rem;
     line-height: 1;
     color: #fff;
@@ -63,10 +63,12 @@
 }
 
 .cards {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
-    width: 100%;
+    width: 80%;
     margin: 0 auto;
+    margin-top: 2rem;
     /* background-color: black; */
     justify-content: center;
     /* flex-shrink: 0; */
@@ -80,31 +82,16 @@
 
 .card {
     display: flex;
-    /* flex-direction: column; */
-    gap: 0.5rem;
-    /* padding: 1.25rem; */
-    /* border: 1px solid rgb(255 255 255 / 32%); */
-    /* border-radius: 1.25rem; */
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem;
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.247);
+    border-radius: 0.5rem;
     color: #fff;
-
-    /* background: linear-gradient(135deg,
-            rgb(255 255 255 / 22%),
-            rgb(255 255 255 / 8%) 55%,
-            rgb(203 137 254 / 14%)); */
-
-    /* box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 38%),
-        0 20px 50px rgb(48 0 91 / 28%);
-
-    -webkit-backdrop-filter: blur(20px) saturate(130%);
-    backdrop-filter: blur(20px) saturate(130%);
-
-    transition: transform 0.2s ease, background 0.2s ease; */
+    background: rgba(255, 255, 255, 0.027);
 }
 
-.card:hover {
-    transform: translateY(-3px);
-}
 
 .cardIcon {
     align-self: flex-start;
@@ -125,7 +112,7 @@
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.5;
-    color: rgb(255 255 255 / 75%);
+    color: rgb(255 255 255 / 80%);
 }
 
 .bannerWrapper {
@@ -148,11 +135,12 @@
 
 @media (max-width: 1024px) {
     .cards {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 768px) {
+
     .container,
     .hero,
     .heroContent {
@@ -161,6 +149,7 @@
 
     .hero {
         padding: 1.5rem 0 0;
+        margin-top: 2rem;
     }
 
     .title {
@@ -182,44 +171,29 @@
     }
 
     .cards {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0.75rem;
         margin-bottom: 2rem;
     }
 
     .card {
-        align-items: center;
-        justify-content: center;
-        padding: 0.75rem;
-        border: 1px solid rgb(255 255 255 / 28%);
-        border-radius: 1rem;
-        background: rgb(255 255 255 / 10%);
-        -webkit-backdrop-filter: blur(12px);
-        backdrop-filter: blur(12px);
+        padding: 1rem;
+        border-radius: 0.6rem;
     }
 
     .cardTitle {
-        font-size: 0.9rem;
+        font-size: 1rem;
     }
 
     .bannerWrapper {
-        flex: 1 0 auto;
-        min-height: 180px;
-        align-items: flex-end;
-        margin-inline: -1.5rem;
+        display: none;
     }
 
     .banner {
         width: 170%;
         max-width: none;
         border-radius: 12px 12px 0 0;
-    }
-}
-
-@media (max-width: 560px) {
-    .cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 

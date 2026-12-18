@@ -17,10 +17,10 @@ export const PublicHeader = () => {
 
                 <div className={styles.actions}>
                     <Link to="/login" className={styles.entrar}>
-                        <Button >Entrar</Button>
+                        <button className={styles.login}>Entrar</button>
                     </Link>
                     <Link to="/register">
-                        <Button variant="primary">Cadastrar</Button>
+                        <button className={styles.register}>Cadastre-se grátis</button>
                     </Link>
                 </div>
             </div>
