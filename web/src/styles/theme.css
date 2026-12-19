@@ -94,7 +94,7 @@
     --surface-header-shadow: var(--shadow-sm);
     --surface-header-blur: var(--blur-2xl);
 
-    --surface-modal-background: rgba(209, 208, 208, 0.938);
+    --surface-modal-background: rgba(209, 208, 208, 0.986);
     --surface-modal-border: rgba(255, 255, 255, 0.75);
     --surface-modal-shadow: var(--shadow-xl);
     --surface-modal-blur: var(--blur-2xl);
@@ -199,7 +199,7 @@
     --surface-header-shadow: var(--shadow-dark-sm);
     --surface-header-blur: var(--blur-2xl);
 
-    --surface-modal-background: rgba(63, 62, 62, 0.815);
+    --surface-modal-background: rgba(63, 62, 62, 0.952);
     --surface-modal-border: rgba(255, 255, 255, 0.16);
     --surface-modal-shadow: var(--shadow-dark-md);
     --surface-modal-blur: var(--blur-2xl);

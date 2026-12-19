@@ -15,6 +15,7 @@
 
 .layout::before {
     content: "";
+    inset: -70px;
     position: fixed;
     inset: -20px;
 
@@ -26,7 +27,6 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
     filter: blur(16px);
 
     z-index: -1;

@@ -23,13 +23,13 @@
 }
 
 .toggleButton.active {
-    color: var(--color-primary);
+    /* color: var(--color-primary); */
     background: var(--surface-button-secondary);
 }
 
 .toggleButton:hover:not(.toggleButton.active) {
     background: var(--surface-card);
-    color: var(--color-primary);
+    /* color: var(--color-primary); */
 }
 
 .slider {
