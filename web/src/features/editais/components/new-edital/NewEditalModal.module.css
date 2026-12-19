@@ -110,7 +110,7 @@
 
 .optionCard:hover .optionIcon {
     background: var(--color-primary);
-    color: var(--color-primary-subtle);
+    color: #fff;
 }
 
 .optionCard h3 {
