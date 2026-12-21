@@ -7,18 +7,30 @@ const protect = async (req, res, next) => {
     if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
         try {
             token = req.headers.authorization.split(' ')[1];
-            const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secretkey');
-            req.user = await User.findById(decoded.id).select('-password');
-            next();
+
+            const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+            const user = await User.findById(decoded.id).select('-password');
+
+            if (!user) {
+                return res.status(401).json({
+                    message: 'Não autorizado, usuário não encontrado'
+                });
+            }
+
+            req.user = user;
+            return next();
         } catch (error) {
             console.error(error);
-            res.status(401).json({ message: 'Não autorizado, token falhou' });
+            return res.status(401).json({
+                message: 'Não autorizado, token inválido ou expirado'
+            });
         }
     }
 
-    if (!token) {
-        res.status(401).json({ message: 'Não autorizado, sem token' });
-    }
+    return res.status(401).json({
+        message: 'Não autorizado, sem token'
+    });
 };
 
 module.exports = { protect };
