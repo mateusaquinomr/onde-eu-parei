@@ -1,4 +1,5 @@
 .dragHandle {
+    touch-action: none;
     cursor: grab;
     padding: 0 8px;
     color: var(--text-muted);

@@ -8,7 +8,7 @@
     --surface-inverse: var(--color-bg-inverse);
 
     /* INTERACTION */
-    --surface-hover: var(--color-bg-tertiary);
+    --surface-hover: var(--surface-button-background-hover);
     --surface-active: var(--surface-card-background-active);
     --surface-selected: var(--color-primary-subtle);
     --surface-disabled: var(--color-bg-tertiary);

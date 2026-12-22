@@ -1,3 +1,4 @@
+
 import api from '@/shared/services/api/api';
 import type {
     LoginRequest,
@@ -92,11 +93,14 @@ export const authService = {
 
     isAuthenticated: (): boolean => {
         const token = localStorage.getItem('token');
-        return !!token;
+        const user = localStorage.getItem('user');
+
+        return !!token && !!user;
     },
 
     getStoredUser: (): AuthResponse | null => {
         const userStr = localStorage.getItem('user');
+
         if (userStr) {
             try {
                 return JSON.parse(userStr);
@@ -104,6 +108,7 @@ export const authService = {
                 return null;
             }
         }
+
         return null;
     },
 };

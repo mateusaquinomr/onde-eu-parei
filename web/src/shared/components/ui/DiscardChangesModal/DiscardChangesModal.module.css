@@ -20,10 +20,11 @@
 
 @media (max-width: 640px) {
     .actions {
-        flex-direction: column-reverse;
+        /* flex-direction: column-reverse; */
+        flex-wrap: nowrap;
     }
 
-    .actions > button {
+    .actions>button {
         width: 100%;
     }
 }

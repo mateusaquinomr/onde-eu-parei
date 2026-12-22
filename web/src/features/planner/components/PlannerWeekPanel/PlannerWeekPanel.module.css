@@ -17,6 +17,18 @@
     border-bottom: 1px solid var(--surface-border-muted);
 }
 
+.titleGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
 .nav {
     display: flex;
     align-items: center;

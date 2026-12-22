@@ -261,22 +261,24 @@
 }
 
 .confirmYesButton {
-    background-color: var(--color-success);
+    background-color: var(--color-primary);
     color: var(--text-inverse);
 }
 
 .confirmYesButton:hover {
-    background-color: var(--color-success-hover);
+    background-color: var(--color-primary-hover);
 }
 
 .confirmNoButton {
-    background-color: var(--feedback-error-text);
-    color: var(--text-inverse);
+    background: var(--surface-button-secondary);
+    color: var(--color-secondary);
 }
 
 .confirmNoButton:hover {
-    background-color: var(--color-error-hover);
+    background: var(--surface-button-secondary-hover);
+    color: var(--color-primary);
 }
+
 
 @media (max-width: 480px) {
     .container {

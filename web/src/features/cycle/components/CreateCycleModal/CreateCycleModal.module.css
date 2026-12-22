@@ -132,7 +132,7 @@
     }
 
     .actions {
-        flex-direction: column-reverse;
+        /* flex-direction: column-reverse; */
         gap: 8px;
         margin-top: 8px;
         padding-top: 12px;

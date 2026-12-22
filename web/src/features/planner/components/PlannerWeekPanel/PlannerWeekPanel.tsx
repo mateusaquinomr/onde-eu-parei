@@ -85,9 +85,14 @@ export function PlannerWeekPanel({
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <Text variant="cardTitle">
-                    {isEditing ? 'Editar cronograma' : `Semana ${formatWeekRange(weekStart)}`}
-                </Text>
+                <div className={styles.titleGroup}>
+                    <Text variant="cardTitle">
+                        {isEditing ? 'Editar cronograma' : 'Semana'}
+                    </Text>
+                    {!isEditing && (
+                        <span className={styles.subtitle}>{formatWeekRange(weekStart)}</span>
+                    )}
+                </div>
 
                 {isEditing ? (
                     <Button
