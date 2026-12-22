@@ -1,73 +1,85 @@
 .layout {
     position: relative;
-
     display: grid;
     grid-template-columns: 88px minmax(0, 1fr);
     grid-template-rows: 72px 1fr;
-
     min-height: 100vh;
-
     background: var(--page-background);
-
     isolation: isolate;
 }
 
 
 .layout::before {
     content: "";
-    inset: -70px;
+    inset: 0;
     position: fixed;
-    inset: -20px;
-
     background-image:
         linear-gradient(var(--layout-background-overlay),
             var(--layout-background-overlay)),
         url('/src/assets/backgrounds/private-layout-background-2.webp');
-
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    filter: blur(16px);
-
+    /* filter: blur(16px); */
     z-index: -1;
 }
 
 .layout> :first-child {
     position: fixed;
-
     top: 0;
     left: 0;
     right: 0;
-
     height: 72px;
-
     z-index: 100;
 }
 
 .layout> :nth-child(2) {
     position: fixed;
-
     top: 72px;
     left: 0;
-
     width: 88px;
     height: calc(100vh - 72px);
-
     z-index: 90;
 }
 
 .main {
     grid-column: 1 / -1;
     grid-row: 2;
-
     box-sizing: border-box;
     min-width: 0;
-
     width: min(1200px, calc(100% - 88px - 4rem));
     margin-left: max(calc(88px + 2rem), calc((100% - 1200px) / 2));
-
     padding-top: 1.5rem;
     padding-bottom: 2rem;
+}
+
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 100vh;
+    width: 100%;
+    background: var(--page-background);
+    color: var(--text-body-secondary);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.loadingSpinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--surface-border-muted);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes loadingSpin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 @media (max-width: 768px) {
@@ -80,7 +92,6 @@
         bottom: calc(0.75rem + env(safe-area-inset-bottom));
         left: 1.5rem;
         right: 1.5rem;
-
         width: auto;
         height: auto;
     }
@@ -88,7 +99,6 @@
     .main {
         width: 100%;
         margin-left: 0;
-
         padding-left: 0.75rem;
         padding-right: 0.75rem;
         padding-bottom: calc(7rem + env(safe-area-inset-bottom));

@@ -122,6 +122,12 @@
     text-align: center;
 }
 
+@media (max-width: 768px) {
+    .buttonGroup {
+        justify-content: center;
+    }
+}
+
 @media (max-width: 640px) {
     .header {
         margin-bottom: 1rem;

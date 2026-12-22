@@ -68,13 +68,6 @@
     padding: 1.5rem;
 }
 
-.footer {
-    padding: 1rem 1.5rem;
-    border-top: 1px solid var(--surface-border-muted);
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.75rem;
-}
 
 .templatesGrid {
     display: grid;
@@ -139,6 +132,14 @@
     border-radius: 12px;
     font-size: 0.75rem;
     font-weight: 500;
+}
+
+.footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--surface-border-muted);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
 }
 
 .footer button {
@@ -212,24 +213,22 @@
     }
 
     .footer {
-        flex-wrap: wrap;
+        /* flex-wrap: wrap; */
         padding: 1rem;
         padding-bottom: calc(1rem + env(safe-area-inset-bottom));
         justify-content: center;
     }
 
-    .footer > button {
-        order: 1;
+    .footer>button {
         flex: 1 1 100%;
         justify-content: center;
     }
 
     .footerSecondary {
-        order: 2;
         flex: 1 1 100%;
     }
 
-    .footerSecondary > button {
+    .footerSecondary>button {
         flex: 1;
         justify-content: center;
     }
@@ -241,4 +240,4 @@
         margin-right: 0;
         text-align: center;
     }
-}
+}

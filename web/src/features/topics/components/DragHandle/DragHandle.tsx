@@ -17,6 +17,7 @@ export function DragHandle({
         <div
             className={`${styles.dragHandle} ${className || ''}`}
             {...dragHandleProps}
+            onClick={(e) => e.stopPropagation()}
         >
             <span className={styles.icon}>⋮⋮</span>
         </div>

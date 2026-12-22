@@ -23,8 +23,12 @@
 }
 
 .toggleButton.active {
-    /* color: var(--color-primary); */
+    color: var(--color-primary);
     background: var(--surface-button-secondary);
+}
+
+:global([data-theme='dark']) .toggleButton.active {
+    color: #fff;
 }
 
 .toggleButton:hover:not(.toggleButton.active) {
