@@ -10,7 +10,7 @@
 
 A full-stack web application designed to help students organize and manage their study routines for exams, entrance tests, and professional qualification assessments.
 
-**Onde Eu Parei?** ("Where I Left Off?" in English) brings together planning, productivity, and progress-tracking tools, allowing students to create study schedules, manage tasks, organize study cycles, and monitor their learning progress.
+**"Onde Eu Parei?"** ("Where I Left Off?" in English) brings together planning, productivity, and progress-tracking tools, allowing students to create study schedules, manage tasks, organize study cycles, and monitor their learning progress.
 
 The platform aims to make studying more organized and consistent, helping students keep track of what they have studied and know exactly where to pick up.
 
@@ -19,7 +19,7 @@ The platform aims to make studying more organized and consistent, helping studen
 
 ## About the Project
 
-**Onde Eu Parei?** provides different tools for organizing study routines, combining structured study methods with flexible planning and learning progress management.
+**"Onde Eu Parei?"** provides different tools for organizing study routines, combining structured study methods with flexible planning and learning progress management.
 
 The platform allows students to choose how to organize their preparation, whether through structured study cycles or a weekly study schedule. It also centralizes tasks, reviews, notes, and performance data in one place.
 
