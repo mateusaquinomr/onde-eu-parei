@@ -1,72 +1,125 @@
 # Onde Eu Parei
 
-Aplicação web para gerenciamento de estudos baseada em ciclos, desenvolvida para auxiliar estudantes na organização da rotina de preparação para ENEM e concursos públicos.
+<p align="center">
+  A full-stack study management platform for exam preparation.
+</p>
 
-O sistema permite criar ciclos de estudo personalizados, acompanhar progresso e retomar automaticamente o ponto onde o estudante parou.
-
----
-
-## Sobre o Projeto
-
-O **Onde Eu Parei** digitaliza o método de ciclos de estudo, amplamente utilizado por estudantes de concursos e ENEM.
-
-O método consiste em organizar disciplinas em sequência contínua, permitindo maior flexibilidade e adaptação à rotina do estudante.
+<p align="center">
+  <strong>English</strong> | <a href="README.pt-BR.md">Português (BR)</a>
+</p>
 
 ---
 
-## Funcionalidades
+A full-stack web application designed to help students organize and manage their study routines for exams, entrance tests, and professional qualification assessments.
 
-- Criação de ciclos de estudo personalizados  
-- Gerenciamento de disciplinas  
-- Controle de progresso por ciclo  
-- Registro de sessões de estudo
-- Incluir anotações, to do e lista de questões em conteúdos
-- Retomada automática do último ponto estudado  
-- Visualização de métricas de desempenho  
+**Onde Eu Parei** brings together planning, productivity, and progress-tracking tools, allowing students to create study schedules, manage tasks, organize study cycles, and monitor their learning progress.
+
+The platform aims to make studying more organized and consistent, helping students keep track of what they have studied and know exactly where to pick up.
 
 ---
 
-## Método de Estudo
+## About the Project
 
-O sistema é baseado no **ciclo de estudos**, onde:
+**Onde Eu Parei** provides different tools for organizing study routines, combining structured study methods with flexible planning and learning progress management.
 
-- As disciplinas são organizadas em sequência  
-- O estudante avança continuamente no ciclo  
-- Ao final, o ciclo reinicia  
-- O progresso é contínuo e flexível  
+The platform allows students to choose how to organize their preparation, whether through structured study cycles or a weekly study schedule. It also centralizes tasks, reviews, notes, and performance data in one place.
 
----
-
-## Interface
-
-A interface foi projetada com foco em:
-
-- Clareza visual  
-- Navegação simples  
-- Acompanhamento rápido do progresso  
-- Organização das disciplinas e ciclos  
+The project follows a **monorepo architecture**, bringing the frontend application and backend API together in a single repository.
 
 ---
 
-## Tecnologias
+## Features
 
-- React  
-- TypeScript  
-- CSS  
-- Axios  
-- React Hooks  
+### Study Organization
+
+- **Study Cycles:** Create and manage personalized study cycles, organizing subjects in a continuous sequence and tracking progress throughout the cycle.
+- **Weekly Planner:** Organize study routines through a weekly schedule, distributing subjects and activities across different days.
+- **Content Management:** Organize subjects and their respective topics and subtopics.
+- **Notes:** Add notes and observations to study topics.
+
+### Productivity
+
+- **To-do List:** Create and manage tasks and activities related to exam preparation.
+- **Reviews:** Organize and track content reviews, supporting a spaced repetition-inspired learning workflow.
+- **Study Sessions:** Record study sessions and track learning activities to help maintain consistency and resume studying where you left off.
+
+### Performance Tracking
+
+- Monitor study progress.
+- Visualize performance metrics.
+- Track study activity and session history.
 
 ---
 
-## API
+## Technologies
 
-A aplicação consome uma API separada:
+### Frontend
 
-https://github.com/seu-usuario/onde-eu-parei-api
+- React
+- TypeScript
+- Vite
+- Material UI
+- Axios
+- React Hooks
+- CSS
+
+### Backend
+
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Token (JWT)
 
 ---
 
-## Autor
+## Architecture
 
-Mateus de Aquino - Desenvolvedor Full-Stack
+The project uses a **monorepo architecture**, keeping the frontend and backend applications within a single repository.
 
+```text
+onde-eu-parei/
+│
+├── web/                  # Frontend application
+│
+├── api/                  # Backend REST API
+│   └── src/
+│       ├── config/
+│       ├── controllers/
+│       ├── middleware/
+│       ├── models/
+│       ├── routes/
+│       └── services/
+│
+└── README.md
+```
+
+### Frontend - Web
+
+Responsible for the user interface and experience, providing the tools for study planning, organization, productivity, and progress tracking.
+
+### Backend - API
+
+Responsible for business logic, authentication, data management, and providing the resources consumed by the frontend application.
+
+The API follows an **MVC (Model-View-Controller)** architecture, separating responsibilities across controllers, models, routes, services, and middleware.
+
+---
+
+## Integration
+
+The frontend communicates with the backend through a REST API, which handles database operations, authentication, and the platform's core business logic.
+
+Both applications are maintained and versioned within the same repository, simplifying development, integration, and project maintenance.
+
+---
+
+## Project Status
+
+In development.
+
+---
+
+## Author
+
+**Mateus de Aquino** - Full-Stack Developer
