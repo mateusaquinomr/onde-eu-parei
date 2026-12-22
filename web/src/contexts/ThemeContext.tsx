@@ -34,6 +34,14 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
     useLayoutEffect(() => {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
+
+        const color = getComputedStyle(document.documentElement)
+            .getPropertyValue('--color-primary')
+            .trim();
+
+        document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute('content', color);
     }, [theme]);
 
     const toggleTheme = () => {
