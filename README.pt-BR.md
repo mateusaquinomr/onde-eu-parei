@@ -1,8 +1,8 @@
 <h1 align="center">Onde Eu Parei?</h1>
 
-\<p align="center">   Uma plataforma full stack para organização e gerenciamento de estudos. \</p>
+<p align="center">   Uma plataforma full stack para organização e gerenciamento de estudos. </p>
 
-\<p align="center">   \<a href="README.md">English\</a> | \<strong>Português (BR)\</strong> \</p>
+<p align="center">   <a href="README.md">English\</a> | <strong>Português (BR)\</strong> </p>
 
 ## Sobre o Projeto
 
