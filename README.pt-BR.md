@@ -6,7 +6,7 @@
 
 ## Sobre o Projeto
 
-O **Onde Eu Parei?** é uma aplicação web full stack desenvolvida para ajudar estudantes a organizar e gerenciar suas rotinas de estudo para o ENEM, concursos públicos, vestibulares e exames de qualificação profissional.
+O **"Onde Eu Parei?*"* é uma aplicação web full stack desenvolvida para ajudar estudantes a organizar e gerenciar suas rotinas de estudo para o ENEM, concursos públicos, vestibulares e exames de qualificação profissional.
 
 A plataforma reúne ferramentas de planejamento, produtividade e acompanhamento de desempenho, permitindo criar cronogramas de estudo, gerenciar tarefas, organizar ciclos de aprendizagem e acompanhar o progresso.
 
