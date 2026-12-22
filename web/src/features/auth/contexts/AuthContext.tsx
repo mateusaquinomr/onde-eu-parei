@@ -1,8 +1,13 @@
 import React, { createContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { authService } from '../services/auth.service';
-import type { AuthResponse, AuthState, AuthContextType } from '../types/auth.types';
-import type { LoginRequest, RegisterRequest } from '../types/auth.types';
+import type {
+    AuthResponse,
+    AuthState,
+    AuthContextType,
+    LoginRequest,
+    RegisterRequest,
+} from '../types/auth.types';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -14,8 +19,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         error: null,
     });
 
+    const [isLoggingIn, setIsLoggingIn] = useState(false);
+    const [isRegistering, setIsRegistering] = useState(false);
+
     useEffect(() => {
         const storedUser = authService.getStoredUser();
+
         if (storedUser && authService.isAuthenticated()) {
             setState({
                 user: storedUser,
@@ -29,44 +38,56 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }, []);
 
     const login = async (credentials: LoginRequest) => {
+        setIsLoggingIn(true);
+        setState(prev => ({ ...prev, error: null }));
+
         try {
-            setState(prev => ({ ...prev, isLoading: true, error: null }));
             const user = await authService.login(credentials);
-            setState({
+
+            setState(prev => ({
+                ...prev,
                 user,
-                isLoading: false,
                 isAuthenticated: true,
                 error: null,
-            });
+            }));
         } catch (error: any) {
-            setState({
+            setState(prev => ({
+                ...prev,
                 user: null,
-                isLoading: false,
                 isAuthenticated: false,
                 error: error.response?.data?.message || error.message || 'Erro ao fazer login',
-            });
+            }));
+
             throw error;
+        } finally {
+            setIsLoggingIn(false);
         }
     };
 
     const register = async (data: RegisterRequest) => {
+        setIsRegistering(true);
+        setState(prev => ({ ...prev, error: null }));
+
         try {
-            setState(prev => ({ ...prev, isLoading: true, error: null }));
             const user = await authService.register(data);
-            setState({
+
+            setState(prev => ({
+                ...prev,
                 user,
-                isLoading: false,
                 isAuthenticated: true,
                 error: null,
-            });
+            }));
         } catch (error: any) {
-            setState({
+            setState(prev => ({
+                ...prev,
                 user: null,
-                isLoading: false,
                 isAuthenticated: false,
                 error: error.response?.data?.message || error.message || 'Erro ao registrar',
-            });
+            }));
+
             throw error;
+        } finally {
+            setIsRegistering(false);
         }
     };
 
@@ -75,9 +96,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             ...prev,
             user: updatedUser,
             isAuthenticated: true,
-            isLoading: false,
             error: null,
         }));
+
         localStorage.setItem('user', JSON.stringify(updatedUser));
     };
 
@@ -97,12 +118,16 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
     const logout = () => {
         authService.logout();
+
         setState({
             user: null,
             isLoading: false,
             isAuthenticated: false,
             error: null,
         });
+
+        setIsLoggingIn(false);
+        setIsRegistering(false);
     };
 
     const clearError = () => {
@@ -110,17 +135,21 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     };
 
     return (
-        <AuthContext.Provider value={{
-            ...state,
-            login,
-            register,
-            registerStep1,
-            registerStep2,
-            registerStep3,
-            logout,
-            clearError,
-            updateAuthUser,
-        }}>
+        <AuthContext.Provider
+            value={{
+                ...state,
+                isLoggingIn,
+                isRegistering,
+                login,
+                register,
+                registerStep1,
+                registerStep2,
+                registerStep3,
+                logout,
+                clearError,
+                updateAuthUser,
+            }}
+        >
             {children}
         </AuthContext.Provider>
     );

@@ -53,8 +53,6 @@
     width: 120px;
     height: 40px;
 
-    /* background: var(--color-bg-inverse); */
-
     border-radius: 8px;
 
     display: flex;
@@ -130,8 +128,12 @@
 }
 
 .dropdownIcon {
-    font-size: 20px;
-    color: currentColor;
+    width: 20px;
+    height: 20px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+
     transition: transform 0.2s ease;
 }
 
@@ -217,46 +219,30 @@
     flex-shrink: 0;
 }
 
-.settingsIcon {
-    font-size: 20px !important;
+.dropdownIconSvg {
+    width: 24px;
+    height: 24px;
 
-    width: 24px !important;
-    min-width: 24px !important;
-    max-width: 24px !important;
+    object-fit: contain;
+    flex-shrink: 0;
+}
 
-    height: 24px !important;
-
-    align-items: center !important;
-    justify-content: center !important;
-
-    text-align: center !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    letter-spacing: normal !important;
-    word-spacing: normal !important;
-
-    /* color: currentColor !important; */
+.dropdownIcon,
+.dropdownIcon *,
+.dropdownIconSvg,
+.dropdownIconSvg * {
+    fill: currentColor;
 }
 
 .dropdownItemText {
     font-size: 14px;
     font-weight: 400;
 
-    /* color: currentColor; */
-
     line-height: 1.4;
 }
 
-.dropdownIconSvg {
-    width: 20px;
-    height: 20px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+.logoutItem {}
 
 @media (max-width: 768px) {
     .topNavbar::after {

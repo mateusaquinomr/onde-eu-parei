@@ -1,4 +1,21 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
+import {
+    DndContext,
+    PointerSensor,
+    KeyboardSensor,
+    closestCenter,
+    useSensor,
+    useSensors,
+    type DragEndEvent
+} from '@dnd-kit/core';
+import {
+    SortableContext,
+    useSortable,
+    arrayMove,
+    sortableKeyboardCoordinates,
+    verticalListSortingStrategy
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
 import { Text } from '@/shared/components/ui/Text/Text';
 import { Button } from '@/shared/components/ui/Button/Button';
 import { Select } from '@/shared/components/ui/Form/Select';
@@ -12,12 +29,50 @@ interface BlocksEditViewProps {
     onChange?: (blocks: CycleBlock[]) => void;
 }
 
+function SortableBlock({ id, children }: { id: string; children: ReactNode }) {
+    const {
+        attributes,
+        listeners,
+        setNodeRef,
+        setActivatorNodeRef,
+        transform,
+        transition,
+        isDragging
+    } = useSortable({ id });
+
+    return (
+        <div
+            ref={setNodeRef}
+            className={`${styles.block} ${isDragging ? styles.dragging : ''}`}
+            style={{
+                transform: CSS.Translate.toString(transform),
+                transition,
+                position: 'relative',
+                zIndex: isDragging ? 1 : 0
+            }}
+        >
+            <span
+                ref={setActivatorNodeRef}
+                className={`material-icons ${styles.dragHandle}`}
+                {...attributes}
+                {...listeners}
+            >
+                drag_indicator
+            </span>
+            {children}
+        </div>
+    );
+}
+
 export function BlocksEditView({ blocks, onChange }: BlocksEditViewProps) {
     const [selectedTopic, setSelectedTopic] = useState('');
     const [localBlocks, setLocalBlocks] = useState(blocks);
     const isMobile = useMediaQuery('(max-width: 768px)');
-    const dragIndexRef = useRef<number | null>(null);
-    const [draggingIndex, setDraggingIndex] = useState<number | null>(null);
+
+    const sensors = useSensors(
+        useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+        useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+    );
 
     useEffect(() => {
         setLocalBlocks(blocks);
@@ -74,29 +129,14 @@ export function BlocksEditView({ blocks, onChange }: BlocksEditViewProps) {
         ));
     };
 
-    const handleDragStart = (index: number) => {
-        dragIndexRef.current = index;
-        setDraggingIndex(index);
-    };
-
-    const handleDragOver = (e: React.DragEvent<HTMLDivElement>, index: number) => {
-        e.preventDefault();
-        const draggedIndex = dragIndexRef.current;
-        if (draggedIndex === null || draggedIndex === index) return;
+    const handleDragEnd = ({ active, over }: DragEndEvent) => {
+        if (!over || active.id === over.id) return;
 
         applyChange(prev => {
-            const updated = [...prev];
-            const [draggedItem] = updated.splice(draggedIndex, 1);
-            updated.splice(index, 0, draggedItem);
-            return updated;
+            const from = prev.findIndex(b => b.id === active.id);
+            const to = prev.findIndex(b => b.id === over.id);
+            return arrayMove(prev, from, to);
         });
-        dragIndexRef.current = index;
-        setDraggingIndex(index);
-    };
-
-    const handleDragEnd = () => {
-        dragIndexRef.current = null;
-        setDraggingIndex(null);
     };
 
     return (
@@ -137,34 +177,29 @@ export function BlocksEditView({ blocks, onChange }: BlocksEditViewProps) {
                 <Text variant="label">Blocos existentes ({localBlocks.length})</Text>
                 <p className={styles.dragHint}>Arraste pelo ícone para reordenar</p>
                 <div className={styles.blocks}>
-                    {localBlocks.map((block, index) => (
-                        <div
-                            key={block.id}
-                            className={`${styles.block} ${draggingIndex === index ? styles.dragging : ''}`}
-                            draggable
-                            onDragStart={() => handleDragStart(index)}
-                            onDragOver={(e) => handleDragOver(e, index)}
-                            onDragEnd={handleDragEnd}
-                        >
-                            <span className={`material-icons ${styles.dragHandle}`}>drag_indicator</span>
-                            <span className={styles.position}>#{index + 1}</span>
-                            <span className={styles.topicName}>{block.topicName}</span>
-                            <input
-                                type="number"
-                                min={1}
-                                className={styles.minutesInput}
-                                value={block.minutes}
-                                onChange={(e) => handleMinutesChange(block.id, Number(e.target.value))}
-                                onClick={(e) => e.stopPropagation()}
-                            />
-                            <span className={styles.minutesLabel}>min</span>
-                            <Button
-                                variant="ghost"
-                                icon={<span>✕</span>}
-                                onClick={() => handleRemoveBlock(block.id)}
-                            />
-                        </div>
-                    ))}
+                    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+                        <SortableContext items={localBlocks.map(b => b.id)} strategy={verticalListSortingStrategy}>
+                            {localBlocks.map((block, index) => (
+                                <SortableBlock key={block.id} id={block.id}>
+                                    <span className={styles.position}>#{index + 1}</span>
+                                    <span className={styles.topicName}>{block.topicName}</span>
+                                    <input
+                                        type="number"
+                                        min={1}
+                                        className={styles.minutesInput}
+                                        value={block.minutes}
+                                        onChange={(e) => handleMinutesChange(block.id, Number(e.target.value))}
+                                    />
+                                    <span className={styles.minutesLabel}>min</span>
+                                    <Button
+                                        variant="ghost"
+                                        icon={<span>✕</span>}
+                                        onClick={() => handleRemoveBlock(block.id)}
+                                    />
+                                </SortableBlock>
+                            ))}
+                        </SortableContext>
+                    </DndContext>
                 </div>
             </div>
         </div>

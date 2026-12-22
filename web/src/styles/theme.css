@@ -99,7 +99,7 @@
     --surface-modal-shadow: var(--shadow-xl);
     --surface-modal-blur: var(--blur-2xl);
 
-    --surface-dropdown-background: rgba(233, 232, 232, 0.808);
+    --surface-dropdown-background: rgba(233, 232, 232, 0.979);
     --surface-dropdown-background-hover: rgba(250, 248, 248, 0.7);
 }
 
@@ -204,6 +204,6 @@
     --surface-modal-shadow: var(--shadow-dark-md);
     --surface-modal-blur: var(--blur-2xl);
 
-    --surface-dropdown-background: rgba(95, 94, 94, 0.700);
-    --surface-dropdown-background-hover: rgba(70, 70, 70, 0.7);
+    --surface-dropdown-background: rgba(95, 94, 94, 0.938);
+    --surface-dropdown-background-hover: rgba(126, 126, 126, 0.7);
 }

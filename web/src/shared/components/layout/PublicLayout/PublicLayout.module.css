@@ -30,7 +30,7 @@
 .layout::before {
     content: "";
     position: fixed;
-    inset: -70px;
+    inset: 0;
     background-image:
         linear-gradient(var(--layout-background-overlay),
             var(--layout-background-overlay)),
@@ -38,7 +38,7 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    filter: blur(10px);
+    /* filter: blur(10px); */
     z-index: -1;
 }
 

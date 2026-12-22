@@ -9,29 +9,34 @@ import styles from './LoginForm.module.css';
 
 export function LoginForm() {
     const navigate = useNavigate();
-    const { login, isLoading, error } = useAuth();
+    const { login, isLoggingIn, error } = useAuth();
+
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [errors, setErrors] = useState<ValidationErrors>({});
 
     const validate = (): boolean => {
         const newErrors: ValidationErrors = {};
+
         if (!email) newErrors.email = 'E-mail é obrigatório';
         else if (!/\S+@\S+\.\S+/.test(email)) newErrors.email = 'E-mail inválido';
+
         if (!password) newErrors.password = 'Senha é obrigatória';
+
         setErrors(newErrors);
+
         return Object.keys(newErrors).length === 0;
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+
         if (!validate()) return;
 
         try {
             await login({ email, password });
             navigate('/dashboard');
         } catch (err) {
-
             console.error('Login failed:', err);
         }
     };
@@ -52,9 +57,10 @@ export function LoginForm() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="E-mail ou usuário"
-                    disabled={isLoading}
+                    disabled={isLoggingIn}
                     className={styles.inputAuth}
                 />
+
                 {errors.email && (
                     <Text variant="helper" className={styles.errorText}>
                         {errors.email}
@@ -68,9 +74,10 @@ export function LoginForm() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Senha"
-                    disabled={isLoading}
+                    disabled={isLoggingIn}
                     className={styles.inputAuth}
                 />
+
                 {errors.password && (
                     <Text variant="helper" className={styles.errorText}>
                         {errors.password}
@@ -84,9 +91,9 @@ export function LoginForm() {
                     variant="primary"
                     className={styles.submitButton}
                     style={{ padding: '0.75rem 1.5rem', width: '100%' }}
-                    disabled={isLoading}
+                    disabled={isLoggingIn}
                 >
-                    {isLoading ? 'Entrando...' : 'Entrar'}
+                    {isLoggingIn ? 'Entrando...' : 'Entrar'}
                 </Button>
             </div>
         </form>

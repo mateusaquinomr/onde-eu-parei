@@ -98,9 +98,10 @@
     justify-content: center;
     border: none;
     background: none;
-    border-radius: 4px;
+    border-radius: 25px;
     cursor: pointer;
     transition: background-color 0.2s;
+
 }
 
 .actionBtn:hover {
@@ -108,7 +109,8 @@
 }
 
 .saveBtn {
-    color: var(--color-success);
+    /* background-color: var(--color-primary); */
+    color: var(--color-primary);
 }
 
 .saveBtn:hover {

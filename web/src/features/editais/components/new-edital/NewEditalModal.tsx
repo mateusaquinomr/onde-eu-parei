@@ -114,55 +114,59 @@ export function NewEditalModal({
                     </div>
 
                     <form onSubmit={handleSubmit} className={styles.form}>
-                        <div className={styles.field}>
-                            <label>Nome do edital *</label>
-                            <Input
-                                value={nome}
-                                onChange={(e) => setNome(e.target.value)}
-                                placeholder="Ex: TJSP"
-                                required
-                            />
-                        </div>
+                        <div className={styles.formBody}>
+                            <div className={styles.field}>
+                                <label>Nome do edital *</label>
+                                <Input
+                                    value={nome}
+                                    onChange={(e) => setNome(e.target.value)}
+                                    placeholder="Ex: TJSP"
+                                    required
+                                />
+                            </div>
 
-                        <div className={styles.field}>
-                            <label>Banca *</label>
-                            <Input
-                                value={banca}
-                                onChange={(e) => setBanca(e.target.value)}
-                                placeholder="Ex: Vunesp"
-                                required
-                            />
-                        </div>
+                            <div className={styles.field}>
+                                <label>Banca *</label>
+                                <Input
+                                    value={banca}
+                                    onChange={(e) => setBanca(e.target.value)}
+                                    placeholder="Ex: Vunesp"
+                                    required
+                                />
+                            </div>
 
-                        <div className={styles.field}>
-                            <label>Data da prova *</label>
-                            <Input
-                                type="date"
-                                value={dataProva}
-                                onChange={(e) => setDataProva(e.target.value)}
-                                required
-                            />
-                        </div>
+                            <div className={styles.field}>
+                                <label>Data da prova *</label>
+                                <Input
+                                    type="date"
+                                    value={dataProva}
+                                    onChange={(e) => setDataProva(e.target.value)}
+                                    required
+                                />
+                            </div>
 
-                        <div className={styles.field}>
-                            <label>Local *</label>
-                            <Input
-                                value={local}
-                                onChange={(e) => setLocal(e.target.value)}
-                                placeholder="Ex: São Paulo"
-                                required
-                            />
+                            <div className={styles.field}>
+                                <label>Local *</label>
+                                <Input
+                                    value={local}
+                                    onChange={(e) => setLocal(e.target.value)}
+                                    placeholder="Ex: São Paulo"
+                                    required
+                                />
+                            </div>
                         </div>
 
                         <div className={styles.footer}>
-                            <Button
-                                type="button"
-                                variant="ghost"
-                                onClick={() => (isEditMode ? onClose() : setShowManualForm(false))}
-                            >
-                                <span className="material-icons">{isEditMode ? '' : 'arrow_back'}</span>
-                                {isEditMode ? 'Cancelar' : 'Voltar'}
-                            </Button>
+                            <div className={styles.footerSecondary}>
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    onClick={() => (isEditMode ? onClose() : setShowManualForm(false))}
+                                >
+                                    <span className="material-icons">{isEditMode ? '' : 'arrow_back'}</span>
+                                    {isEditMode ? 'Cancelar' : 'Voltar'}
+                                </Button>
+                            </div>
                             <Button
                                 type="submit"
                                 variant="primary"
@@ -172,9 +176,10 @@ export function NewEditalModal({
                                 {isEditMode ? 'Salvar alterações' : 'Continuar'}
                             </Button>
                         </div>
+
                     </form>
-                </div>
-            </div>
+                </div >
+            </div >
         );
     }
 
@@ -222,4 +227,4 @@ export function NewEditalModal({
             </div>
         </div>
     );
-}
+}

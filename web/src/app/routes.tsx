@@ -19,7 +19,34 @@ function AppRoutesContent() {
     const { isAuthenticated, isLoading } = useAuth();
 
     if (isLoading) {
-        return <div>Carregando...</div>;
+        return (
+            <div
+                style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '1rem',
+                    minHeight: '100vh',
+                    background: 'var(--page-background)',
+                    color: 'var(--text-body-secondary)',
+                    fontSize: '1rem',
+                    fontWeight: 500,
+                }}
+            >
+                <span
+                    style={{
+                        width: 32,
+                        height: 32,
+                        border: '3px solid var(--surface-border-muted)',
+                        borderTopColor: 'var(--color-primary)',
+                        borderRadius: '50%',
+                        animation: 'spin 0.8s linear infinite',
+                    }}
+                />
+                Carregando...
+            </div>
+        );
     }
 
     return (

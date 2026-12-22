@@ -5,7 +5,6 @@ export interface LoginRequest {
     password: string;
 }
 
-
 export interface RegisterRequest {
     name: string;
     username: string;
@@ -36,7 +35,6 @@ export interface CompleteRegistrationData {
     templateId?: string | null;
 }
 
-
 export interface AuthResponse {
     id: string;
     name: string;
@@ -51,7 +49,6 @@ export interface ErrorResponse {
     stack?: string;
 }
 
-
 export interface AuthState {
     user: AuthResponse | null;
     isLoading: boolean;
@@ -59,9 +56,9 @@ export interface AuthState {
     error: string | null;
 }
 
-
-
 export interface AuthContextType extends AuthState {
+    isLoggingIn: boolean;
+    isRegistering: boolean;
     login: (credentials: LoginRequest) => Promise<void>;
     register: (data: RegisterRequest) => Promise<void>;
     registerStep1: (data: RegisterStep1Data) => void;
@@ -71,7 +68,6 @@ export interface AuthContextType extends AuthState {
     clearError: () => void;
     updateAuthUser: (user: AuthResponse) => void;
 }
-
 
 export interface LoginFormProps {
     onSuccess?: () => void;
@@ -97,7 +93,6 @@ export interface AuthToggleProps {
     onToggle: (mode: 'login' | 'register') => void;
 }
 
-
 export interface ValidationErrors {
     email?: string;
     password?: string;
@@ -106,7 +101,6 @@ export interface ValidationErrors {
     username?: string;
     general?: string;
 }
-
 
 export interface RegisterSessionData {
     email: string;

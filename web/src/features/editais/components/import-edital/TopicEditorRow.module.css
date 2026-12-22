@@ -244,12 +244,12 @@
 }
 
 .addContentConfirm {
-    background: var(--color-success);
+    background: var(--color-primary);
     color: var(--text-inverse);
 }
 
 .addContentConfirm:hover:not(:disabled) {
-    background: var(--color-success-hover);
+    background-color: var(--action-primary-bg-hover);
 }
 
 .addContentConfirm:disabled {
@@ -258,12 +258,13 @@
 }
 
 .addContentCancel {
-    background: var(--feedback-error-text);
-    color: var(--text-inverse);
+    background-color: var(--surface-button-secondary);
+    color: var(--text-body-secondary);
 }
 
 .addContentCancel:hover {
-    background: var(--color-error-hover);
+    background-color: var(--surface-button-secondary);
+    color: var(--color-primary);
 }
 
 .editIcon {
