@@ -8,8 +8,6 @@
   <strong>English</strong> | <a href="README.pt-BR.md">Português (BR)</a>
 </p>
 
----
-
 A full-stack web application designed to help students organize and manage their study routines for exams, entrance tests, and professional qualification assessments.
 
 **Onde Eu Parei** ("Where I Left Off?" in English) brings together planning, productivity, and progress-tracking tools, allowing students to create study schedules, manage tasks, organize study cycles, and monitor their learning progress.
