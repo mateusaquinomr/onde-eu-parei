@@ -14,7 +14,8 @@ A full-stack web application designed to help students organize and manage their
 
 The platform aims to make studying more organized and consistent, helping students keep track of what they have studied and know exactly where to pick up.
 
----
+
+
 
 ## About the Project
 
