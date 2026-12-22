@@ -1,4 +1,4 @@
-# Onde Eu Parei
+<h1 align="center">Where I Left Off?</h1>
 
 <p align="center">
   A full-stack study management platform for exam preparation.
