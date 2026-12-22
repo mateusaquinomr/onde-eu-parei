@@ -12,7 +12,7 @@
 
 A full-stack web application designed to help students organize and manage their study routines for exams, entrance tests, and professional qualification assessments.
 
-**Onde Eu Parei** brings together planning, productivity, and progress-tracking tools, allowing students to create study schedules, manage tasks, organize study cycles, and monitor their learning progress.
+**Onde Eu Parei** ("Where I Left Off?" in English) brings together planning, productivity, and progress-tracking tools, allowing students to create study schedules, manage tasks, organize study cycles, and monitor their learning progress.
 
 The platform aims to make studying more organized and consistent, helping students keep track of what they have studied and know exactly where to pick up.
 
@@ -26,7 +26,7 @@ The platform allows students to choose how to organize their preparation, whethe
 
 The project follows a **monorepo architecture**, bringing the frontend application and backend API together in a single repository.
 
----
+
 
 ## Features
 
@@ -49,7 +49,7 @@ The project follows a **monorepo architecture**, bringing the frontend applicati
 - Visualize performance metrics.
 - Track study activity and session history.
 
----
+
 
 ## Technologies
 
@@ -71,7 +71,7 @@ The project follows a **monorepo architecture**, bringing the frontend applicati
 - Mongoose
 - JSON Web Token (JWT)
 
----
+
 
 ## Architecture
 
@@ -104,7 +104,7 @@ Responsible for business logic, authentication, data management, and providing t
 
 The API follows an **MVC (Model-View-Controller)** architecture, separating responsibilities across controllers, models, routes, services, and middleware.
 
----
+
 
 ## Integration
 
@@ -112,13 +112,13 @@ The frontend communicates with the backend through a REST API, which handles dat
 
 Both applications are maintained and versioned within the same repository, simplifying development, integration, and project maintenance.
 
----
+
 
 ## Project Status
 
 In development.
 
----
+
 
 ## Author
 
