@@ -4,6 +4,7 @@
     height: 100vh;
     height: 100dvh;
     overflow: hidden;
+    padding-top: env(safe-area-inset-top);
 
     /* background:
         linear-gradient(115deg,
@@ -44,12 +45,30 @@
 
 
 
+.layout::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top);
+    background: var(--color-primary);
+    z-index: 9999;
+}
+
+:global(html):has(.layout),
+:global(body):has(.layout),
+:global(#root):has(.layout) {
+    background: #533094;
+}
+
 .main {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    overscroll-behavior-y: none;
     /* max-width: 1200px; */
     width: 100%;
     margin: 0 auto;
@@ -59,5 +78,11 @@
 @media (max-width: 768px) {
     .main {
         padding: 0rem 1.5rem 0;
+    }
+}
+
+@media (display-mode: standalone) {
+    .layout {
+        height: 100vh;
     }
 }

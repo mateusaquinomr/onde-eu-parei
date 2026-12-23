@@ -2,7 +2,7 @@
     position: relative;
     display: grid;
     grid-template-columns: 88px minmax(0, 1fr);
-    grid-template-rows: 72px 1fr;
+    grid-template-rows: calc(72px + env(safe-area-inset-top)) 1fr;
     min-height: 100vh;
     background: var(--page-background);
     isolation: isolate;
@@ -29,16 +29,16 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 72px;
+    height: calc(72px + env(safe-area-inset-top));
     z-index: 100;
 }
 
 .layout> :nth-child(2) {
     position: fixed;
-    top: 72px;
+    top: calc(72px + env(safe-area-inset-top));
     left: 0;
     width: 88px;
-    height: calc(100vh - 72px);
+    height: calc(100vh - 72px - env(safe-area-inset-top));
     z-index: 90;
 }
 
@@ -73,7 +73,7 @@
     border: 3px solid var(--surface-border-muted);
     border-top-color: var(--color-primary);
     border-radius: 50%;
-    animation: spin 0.8s linear infinite;
+    animation: loadingSpin 0.8s linear infinite;
 }
 
 @keyframes loadingSpin {
