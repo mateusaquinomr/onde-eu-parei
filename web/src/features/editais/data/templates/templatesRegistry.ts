@@ -3,6 +3,7 @@ import { aleceSMDTopicsData } from './aleceSMDTopicsData';
 import { ibgeTopicsData } from './ibgeTopicsData';
 import { ifpiTopicsData } from './ifpiTopicsData';
 import { iffPsychologyTopicsData } from './iffPsychologyTopicsData';
+import { monsenhorGilDentistaTopicsData } from './monsenhorGilDentistaTopicsData';
 import type {
     DifficultyLevel,
     EditableTopic,
@@ -86,7 +87,18 @@ export const EDITAL_TEMPLATES: EditalTemplate[] = [
         dataProva: '2027-04-04',
         local: 'Cabo Frio (RJ)',
         topics: iffPsychologyTopicsData
-}
+    },
+    {
+        id: 'monsenhor-gil-cirurgiao-dentista',
+        category: 'concurso',
+        title: 'Pref. de Monsenhor Gil - Cirurgião Dentista',
+        description: 'Concurso público da Prefeitura Municipal de Monsenhor Gil-PI',
+        nome: 'Monsenhor Gil - Cirurgião Dentista',
+        banca: 'Instituto Legatus',
+        dataProva: '2027-01-17',
+        local: 'Monsenhor Gil (PI)',
+        topics: monsenhorGilDentistaTopicsData
+    }
 ];
 
 export function getTemplateById(id: string): EditalTemplate | undefined {
