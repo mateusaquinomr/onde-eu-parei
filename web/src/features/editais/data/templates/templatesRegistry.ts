@@ -2,6 +2,7 @@ import { enemTopicsData } from './enemTopicsData';
 import { aleceSMDTopicsData } from './aleceSMDTopicsData';
 import { ibgeTopicsData } from './ibgeTopicsData';
 import { ifpiTopicsData } from './ifpiTopicsData';
+import { iffPsychologyTopicsData } from './iffPsychologyTopicsData';
 import type {
     DifficultyLevel,
     EditableTopic,
@@ -74,7 +75,18 @@ export const EDITAL_TEMPLATES: EditalTemplate[] = [
         dataProva: '2026-10-18',
         local: 'Piauí',
         topics: ifpiTopicsData
-    }
+    },
+    {
+        id: 'iff-psicologo',
+        category: 'concurso',
+        title: 'IFF - Psicólogo',
+        description: 'Psicólogo / Analista em Educação - Área Saúde - Especialidade: Psicologia',
+        nome: 'IFF - Psicólogo',
+        banca: 'Instituto AOCP',
+        dataProva: '2027-04-04',
+        local: 'Cabo Frio (RJ)',
+        topics: iffPsychologyTopicsData
+}
 ];
 
 export function getTemplateById(id: string): EditalTemplate | undefined {
